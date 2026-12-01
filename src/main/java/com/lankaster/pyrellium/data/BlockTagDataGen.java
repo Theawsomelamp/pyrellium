@@ -57,7 +57,8 @@ public class BlockTagDataGen extends FabricTagProvider.BlockTagProvider{
                 ModBlocks.ROUGH_QUARTZ_BLOCK,
                 ModBlocks.SLEEPING_QUARTZ_GEODIN,
                 ModBlocks.PACKED_FREEZING_ICE,
-                ModBlocks.SPIKED_BONE
+                ModBlocks.SPIKED_BONE,
+                ModBlocks.BASALT_VENT
         );
 
         getOrCreateTagBuilder(BlockTags.SHOVEL_MINEABLE).add(

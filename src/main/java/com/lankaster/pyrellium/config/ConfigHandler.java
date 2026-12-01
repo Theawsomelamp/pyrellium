@@ -28,7 +28,7 @@ public class ConfigHandler {
             Path oldPath = FabricLoader.getInstance().getConfigDir().resolve("pyrellium.json");
             if (Files.isRegularFile(oldPath)) {
                 File oldFile = new File(oldPath.toString());
-                oldFile.delete();
+                oldFile.renameTo(new File(path.toString()));
             }
             write(path);
         }
