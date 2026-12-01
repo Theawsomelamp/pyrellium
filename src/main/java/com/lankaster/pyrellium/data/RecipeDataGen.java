@@ -151,6 +151,8 @@ public class RecipeDataGen extends FabricRecipeProvider {
         offerShapelessRecipe(exporter, Items.LIGHT_BLUE_DYE, ModBlocks.PYROLILY, "light_blue_dye", 1);
         offerShapelessRecipe(exporter, Items.BLUE_DYE, ModBlocks.WISPBLOOM, "blue_dye", 1);
 
+        offerStonecuttingRecipe(exporter, RecipeCategory.BUILDING_BLOCKS, ModBlocks.SPIKED_BONE, Items.BONE, 2);
+
         // Opal Spyglass
         ShapedRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModItems.OPAL_SPYGLASS)
                 .input('A', ModItems.OPAL)
@@ -177,6 +179,17 @@ public class RecipeDataGen extends FabricRecipeProvider {
                 .pattern("###")
                 .pattern("###")
                 .criterion(hasItem(Blocks.STONE_BRICKS), conditionsFromItem(Blocks.STONE_BRICKS))
+                .offerTo(exporter);
+
+        // Silk Umbrella
+        ShapedRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModItems.SILK_UMBRELLA, 1)
+                .pattern("BAB")
+                .pattern(" C ")
+                .pattern(" C ")
+                .input('A', ModBlocks.SILK_BLOCK).input('B', ModBlocks.SILK_CARPET).input('C', Items.BLAZE_ROD)
+                .criterion(hasItem(ModBlocks.SILK_BLOCK), conditionsFromItem(ModBlocks.SILK_BLOCK))
+                .criterion(hasItem(ModBlocks.SILK_CARPET), conditionsFromItem(ModBlocks.SILK_CARPET))
+                .criterion(hasItem(Items.BLAZE_ROD), conditionsFromItem(Items.BLAZE_ROD))
                 .offerTo(exporter);
     }
 }

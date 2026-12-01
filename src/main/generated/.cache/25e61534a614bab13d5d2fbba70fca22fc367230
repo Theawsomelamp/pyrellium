@@ -1,8 +1,9 @@
-// 1.21.1	2026-11-03T15:21:48.969655496	Pyrellium/Tags for minecraft:block
+// 1.21.1	2026-12-01T19:34:29.821603177	Pyrellium/Tags for minecraft:block
 bfd54eb15d5fbfa0c6803425b06910a113e16a77 data/minecraft/tags/block/wooden_slabs.json
-849782080f70caa51070f533c3f2de734680506e data/minecraft/tags/block/logs.json
+87645b120eab5273a10876d586d276f3609d7947 data/minecraft/tags/block/logs.json
 1ce900f3685830f47dd558c1fef790de818c0283 data/minecraft/tags/block/wooden_fences.json
-06b4b2ed9f85234a662d364e3ed642c6b135889c data/minecraft/tags/block/mineable/pickaxe.json
+cb74db081c79527bcc89b37d6b658cb22e5e481c data/minecraft/tags/block/mineable/pickaxe.json
+e29c90ffe4c24e2abf315c25a02b821bc7ac3278 data/pyrellium/tags/block/updraft_blocks.json
 9d5b219c81ea711f6bdc2f74b352e4fde756f389 data/minecraft/tags/block/planks.json
 a16602aea2296d9aa2c892e4c2353603ea68a35b data/c/tags/block/bars.json
 90347a366d3a0ed1670b64a6e3c793caecffd476 data/minecraft/tags/block/leaves.json

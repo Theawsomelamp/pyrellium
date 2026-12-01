@@ -37,5 +37,29 @@ public class EnchantmentTagDataGen extends FabricTagProvider.EnchantmentTagProvi
         if (Config.instance().enchants.rebound.distribution.found_on_enchanted_loot()){
             getOrCreateTagBuilder(EnchantmentTags.ON_RANDOM_LOOT).add(ModEnchants.REBOUND);
         }
+
+        if (Config.instance().enchants.wind_rider.distribution.enchant_table_roll()){
+            getOrCreateTagBuilder(EnchantmentTags.IN_ENCHANTING_TABLE).add(ModEnchants.WIND_RIDER);
+        }
+
+        if (Config.instance().enchants.wind_rider.distribution.librarian_book_trade()){
+            getOrCreateTagBuilder(EnchantmentTags.ON_TRADED_EQUIPMENT).add(ModEnchants.WIND_RIDER);
+        }
+
+        if (Config.instance().enchants.wind_rider.distribution.found_on_enchanted_loot()){
+            getOrCreateTagBuilder(EnchantmentTags.ON_RANDOM_LOOT).add(ModEnchants.WIND_RIDER);
+        }
+
+        if (Config.instance().enchants.glide.distribution.enchant_table_roll()){
+            getOrCreateTagBuilder(EnchantmentTags.IN_ENCHANTING_TABLE).add(ModEnchants.GLIDE);
+        }
+
+        if (Config.instance().enchants.glide.distribution.librarian_book_trade()){
+            getOrCreateTagBuilder(EnchantmentTags.ON_TRADED_EQUIPMENT).add(ModEnchants.GLIDE);
+        }
+
+        if (Config.instance().enchants.glide.distribution.found_on_enchanted_loot()){
+            getOrCreateTagBuilder(EnchantmentTags.ON_RANDOM_LOOT).add(ModEnchants.GLIDE);
+        }
     }
 }

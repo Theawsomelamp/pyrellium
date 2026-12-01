@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-03T15:21:48.971931686	Pyrellium/Block Loot Tables
+// 1.21.1	2026-12-01T19:34:29.823973341	Pyrellium/Block Loot Tables
 1516546f46e56738575ca2db7efa2c7e41101e3b data/pyrellium/loot_table/blocks/burning_vines.json
 125b91bb76cd204c4aaa04734910698a29b565f1 data/pyrellium/loot_table/blocks/small_quartz_bud.json
 bf9eb8603fc602c159323511b7a19c59f240ba6c data/pyrellium/loot_table/blocks/dead_roots.json
@@ -18,6 +18,7 @@ dd2372cd43634477aec238e153e186a64a8ba747 data/pyrellium/loot_table/blocks/brown_
 93102bd17f2a787e84afb869449f41386b8dfe10 data/pyrellium/loot_table/blocks/burning_log.json
 a1579430eac6d0f2df9a42a72843a7414346b483 data/pyrellium/loot_table/blocks/burning_nylium.json
 ab8ba7c129e4581734bbc75d545f13b649aaead3 data/pyrellium/loot_table/blocks/pyrolily.json
+54ef9d851c99b41b42bdaffe732c214934513e08 data/pyrellium/loot_table/blocks/basalt_vent.json
 46c32187d56d2036bd25b6b31d3f396a6f22a3fa data/pyrellium/loot_table/blocks/medium_opal_bud.json
 6c5ca9884dbeeae61b64b3f1245b294e8ac42221 data/pyrellium/loot_table/blocks/clear_opal_block.json
 1d4929d7d6176f60e5ea991a577527ed251ef375 data/pyrellium/loot_table/blocks/spores.json
@@ -50,6 +51,7 @@ bfbd52074c6c90be6c40a0343f0f85c449a209af data/pyrellium/loot_table/blocks/blacks
 44d2a6fc34a8cb3919d19cd94a307d13af6cf9ad data/pyrellium/loot_table/blocks/burning_slab.json
 be5b153cd1e715c6ff790dc8aba2cf4e1b7fbb6a data/pyrellium/loot_table/blocks/burning_hanging_sign.json
 c5f5d80f4c05c59dfed91485f5c5b7860736eb3a data/pyrellium/loot_table/blocks/silk_block.json
+a0aee9f46e9d3973c43f534010f5e201e4214b97 data/pyrellium/loot_table/blocks/spiked_bone.json
 8aefbff6b91ca6abd6e5014e3053c3a541eda734 data/pyrellium/loot_table/blocks/stripped_shaderoot_log.json
 1d4929d7d6176f60e5ea991a577527ed251ef375 data/pyrellium/loot_table/blocks/budding_opal.json
 1d4929d7d6176f60e5ea991a577527ed251ef375 data/pyrellium/loot_table/blocks/sleeping_quartz_geodin.json

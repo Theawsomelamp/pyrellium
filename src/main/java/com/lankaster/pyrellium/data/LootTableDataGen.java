@@ -96,5 +96,7 @@ public class LootTableDataGen extends FabricBlockLootTableProvider {
         addDrop(ModBlocks.ROUGH_QUARTZ_BLOCK);
         addDrop(ModBlocks.SLEEPING_QUARTZ_GEODIN, dropsNothing());
         addDrop(ModBlocks.PACKED_FREEZING_ICE);
+        addDrop(ModBlocks.SPIKED_BONE);
+        addDrop(ModBlocks.BASALT_VENT);
     }
 }

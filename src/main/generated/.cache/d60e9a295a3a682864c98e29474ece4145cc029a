@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-03T15:21:48.972559627	Pyrellium/Tags for minecraft:enchantment
-0f6063757f7b9ddf31dc6e483c798befc7ac8eb6 data/minecraft/tags/enchantment/on_traded_equipment.json
-0f6063757f7b9ddf31dc6e483c798befc7ac8eb6 data/minecraft/tags/enchantment/on_random_loot.json
+// 1.21.1	2026-12-01T19:34:29.824578588	Pyrellium/Tags for minecraft:enchantment
+9e2317c1632e292d152af0017db13a20b1043653 data/minecraft/tags/enchantment/on_traded_equipment.json
+a848be4769386b032ae7b422d5db43ab436232f6 data/minecraft/tags/enchantment/on_random_loot.json
 d89f53047cba4406e70fb2ccdbfb07227ab1d06f data/pyrellium/tags/enchantment/exclusive_set/rebound.json

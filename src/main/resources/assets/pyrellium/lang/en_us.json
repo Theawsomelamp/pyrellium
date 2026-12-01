@@ -21,6 +21,10 @@
 
   "enchantment.pyrellium.rebound": "Rebound",
   "enchantment.pyrellium.rebound.desc": "Allows users to redirect projectiles by hitting them, higher levels increase the velocity it is sent back at.",
+  "enchantment.pyrellium.wind_rider": "Wind Rider",
+  "enchantment.pyrellium.wind_rider.desc": "Increases the upwards velocity gained from catching an updraft",
+  "enchantment.pyrellium.glide": "Glide",
+  "enchantment.pyrellium.glide.desc": "Significantly reduces falling speed while using the Silk Umbrella",
 
   "item.pyrellium.opal": "Opal",
   "item.pyrellium.opal_spyglass": "Opal Spyglass",
@@ -41,6 +45,8 @@
   "item.pyrellium.shaderoot_boat": "Shaderoot Boat",
   "item.pyrellium.shaderoot_chest_boat": "Shaderoot Boat with Chest",
   "item.pyrellium.geodin_spawn_egg": "Geodin Spawn Egg",
+  "item.pyrellium.silk_umbrella": "Silk Umbrella",
+  "item.pyrellium.silk_umbrella.desc": "Catches Updrafts\n ",
 
   "block.pyrellium.opal_block": "Opal Block",
   "block.pyrellium.budding_opal": "Budding Opal",
@@ -130,6 +136,8 @@
   "block.pyrellium.medium_quartz_bud": "Medium Quartz Bud",
   "block.pyrellium.large_quartz_bud": "Large Quartz Bud",
   "block.pyrellium.sleeping_quartz_geodin": "Sleeping Quartz Geodin",
+  "block.pyrellium.spiked_bone": "Spiked Bone",
+  "block.pyrellium.basalt_vent": "Basalt Vent",
 
   "headstone.edit": "Edit Headstone Message",
 
