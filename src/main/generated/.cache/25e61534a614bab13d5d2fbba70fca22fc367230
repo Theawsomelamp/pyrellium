@@ -10,9 +10,9 @@ bcd5865f65fa18892175824220a395e159981583 data/minecraft/tags/block/flower_pots.j
 d976281c7cf2c7a68038521442e427716b7ba6ce data/minecraft/tags/block/inside_step_sound_blocks.json
 354530c48295151fec1581fafebf6a6341abb918 data/minecraft/tags/block/iron_ores.json
 90347a366d3a0ed1670b64a6e3c793caecffd476 data/minecraft/tags/block/leaves.json
-849782080f70caa51070f533c3f2de734680506e data/minecraft/tags/block/logs.json
+87645b120eab5273a10876d586d276f3609d7947 data/minecraft/tags/block/logs.json
 709298b537d6cd320416193dd80ffa27ecb9115a data/minecraft/tags/block/mineable/hoe.json
-06b4b2ed9f85234a662d364e3ed642c6b135889c data/minecraft/tags/block/mineable/pickaxe.json
+cb74db081c79527bcc89b37d6b658cb22e5e481c data/minecraft/tags/block/mineable/pickaxe.json
 d6b16621103fa81875363e19e5331d3703737e7a data/minecraft/tags/block/mineable/shovel.json
 28e1f9b85fbcf405360f5271421c17a567c2c060 data/minecraft/tags/block/nylium.json
 9d5b219c81ea711f6bdc2f74b352e4fde756f389 data/minecraft/tags/block/planks.json
@@ -34,3 +34,4 @@ bfd54eb15d5fbfa0c6803425b06910a113e16a77 data/minecraft/tags/block/wooden_slabs.
 d26f0d908e00b9fbc7cfcff1ee505c0a9680ed33 data/pyrellium/tags/block/burning_logs.json
 405c6b956fafce1b8e49dab0abb8103c4718e276 data/pyrellium/tags/block/nether_soils.json
 280d860ee9c6d0c0d4d59eda026075ad5fb97732 data/pyrellium/tags/block/shaderoot_logs.json
+e29c90ffe4c24e2abf315c25a02b821bc7ac3278 data/pyrellium/tags/block/updraft_blocks.json

@@ -13,6 +13,8 @@ import net.minecraft.util.Identifier;
 
 public class ModEnchants {
     public static final RegistryKey<Enchantment> REBOUND = RegistryKey.of(RegistryKeys.ENCHANTMENT, Identifier.of(Pyrellium.MOD_ID, "rebound"));
+    public static final RegistryKey<Enchantment> WIND_RIDER = RegistryKey.of(RegistryKeys.ENCHANTMENT, Identifier.of(Pyrellium.MOD_ID, "wind_rider"));
+    public static final RegistryKey<Enchantment> GLIDE = RegistryKey.of(RegistryKeys.ENCHANTMENT, Identifier.of(Pyrellium.MOD_ID, "glide"));
 
     public static void bootstrap(Registerable<Enchantment> registerable) {
         var enchantments = registerable.getRegistryLookup(RegistryKeys.ENCHANTMENT);
@@ -27,6 +29,24 @@ public class ModEnchants {
                         4,
                         AttributeModifierSlot.MAINHAND))
                 .exclusiveSet(enchantments.getOrThrow(TagKey.of(RegistryKeys.ENCHANTMENT, Identifier.of(Pyrellium.MOD_ID, "exclusive_set/rebound")))));
+
+        register(registerable, WIND_RIDER, Enchantment.builder(Enchantment.definition(
+                items.getOrThrow(TagKey.of(RegistryKeys.ITEM, Identifier.of(Pyrellium.MOD_ID, "wind_rider_enchantable"))),
+                5,
+                Config.instance().enchants.wind_rider.max_level,
+                Enchantment.leveledCost(5, 7),
+                Enchantment.leveledCost(25, 9),
+                4,
+                AttributeModifierSlot.ANY)));
+
+        register(registerable, GLIDE, Enchantment.builder(Enchantment.definition(
+                items.getOrThrow(TagKey.of(RegistryKeys.ITEM, Identifier.of(Pyrellium.MOD_ID, "glide_enchantable"))),
+                5,
+                Config.instance().enchants.glide.max_level,
+                Enchantment.leveledCost(25, 25),
+                Enchantment.leveledCost(75, 25),
+                8,
+                AttributeModifierSlot.HAND)));
     }
 
     private static void register(Registerable<Enchantment> registry, RegistryKey<Enchantment> key, Enchantment.Builder builder) {

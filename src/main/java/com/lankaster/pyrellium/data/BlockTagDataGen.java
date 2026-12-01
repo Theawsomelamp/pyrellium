@@ -23,8 +23,11 @@ public class BlockTagDataGen extends FabricTagProvider.BlockTagProvider{
     }
 
     private ProvidedTagBuilder<Block, Block> valueLookupBuilder(Identifier id) {
-        TagKey<Block> tag = TagKey.of(RegistryKeys.BLOCK, id);
-        return this.valueLookupBuilder(tag);
+        return this.valueLookupBuilder(tag(id));
+    }
+
+    private TagKey<Block> tag(Identifier id) {
+        return TagKey.of(RegistryKeys.BLOCK, id);
     }
 
     @Override
@@ -55,7 +58,9 @@ public class BlockTagDataGen extends FabricTagProvider.BlockTagProvider{
                 ModBlocks.BUDDING_QUARTZ,
                 ModBlocks.ROUGH_QUARTZ_BLOCK,
                 ModBlocks.SLEEPING_QUARTZ_GEODIN,
-                ModBlocks.PACKED_FREEZING_ICE
+                ModBlocks.PACKED_FREEZING_ICE,
+                ModBlocks.SPIKED_BONE,
+                ModBlocks.BASALT_VENT
         );
 
         valueLookupBuilder(BlockTags.SHOVEL_MINEABLE).add(
@@ -100,16 +105,9 @@ public class BlockTagDataGen extends FabricTagProvider.BlockTagProvider{
                 ModBlocks.POTTED_SHADEROOT_SAPLING
         );
 
-        valueLookupBuilder(BlockTags.LOGS).add(
-                ModBlocks.BURNING_LOG,
-                ModBlocks.BURNING_WOOD,
-                ModBlocks.STRIPPED_BURNING_LOG,
-                ModBlocks.STRIPPED_BURNING_WOOD,
-                ModBlocks.SHADEROOT_LOG,
-                ModBlocks.SHADEROOT_WOOD,
-                ModBlocks.STRIPPED_SHADEROOT_LOG,
-                ModBlocks.STRIPPED_SHADEROOT_WOOD
-        );
+        valueLookupBuilder(BlockTags.LOGS)
+                .forceAddTag(tag(Identifier.of(Pyrellium.MOD_ID, "burning_logs")))
+                .forceAddTag(tag(Identifier.of(Pyrellium.MOD_ID, "shaderoot_logs")));
 
         valueLookupBuilder(BlockTags.PLANKS).add(
                 ModBlocks.BURNING_PLANKS,
@@ -206,6 +204,16 @@ public class BlockTagDataGen extends FabricTagProvider.BlockTagProvider{
                 Blocks.NETHERRACK,
                 Blocks.SOUL_SOIL,
                 ModBlocks.DRAINED_SOUL_SOIL
+        );
+
+        valueLookupBuilder(Identifier.of(Pyrellium.MOD_ID, "updraft_blocks")).forceAddTag(
+                BlockTags.FIRE
+        ).forceAddTag(
+                BlockTags.CAMPFIRES
+        ).add(
+                Blocks.LAVA,
+                Blocks.LAVA_CAULDRON,
+                ModBlocks.BASALT_VENT
         );
 
         valueLookupBuilder(Identifier.of(Pyrellium.MOD_ID, "burning_logs")).add(

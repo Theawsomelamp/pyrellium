@@ -77,5 +77,6 @@ public class PyrelliumClient implements ClientModInitializer {
 		BlockRenderLayerMap.putBlock(ModBlocks.MEDIUM_QUARTZ_BUD, BlockRenderLayer.CUTOUT);
 		BlockRenderLayerMap.putBlock(ModBlocks.LARGE_QUARTZ_BUD, BlockRenderLayer.CUTOUT);
 		BlockRenderLayerMap.putBlock(ModBlocks.SLEEPING_QUARTZ_GEODIN, BlockRenderLayer.CUTOUT);
+		BlockRenderLayerMap.putBlock(ModBlocks.SPIKED_BONE, BlockRenderLayer.CUTOUT);
 	}
 }

@@ -14,7 +14,9 @@ d6b16621103fa81875363e19e5331d3703737e7a data/minecraft/tags/item/soul_fire_base
 bfd54eb15d5fbfa0c6803425b06910a113e16a77 data/minecraft/tags/item/wooden_slabs.json
 d26f0d908e00b9fbc7cfcff1ee505c0a9680ed33 data/pyrellium/tags/item/burning_logs.json
 84b0936eb511d838f959b02bdb9c7b438272f465 data/pyrellium/tags/item/crystals.json
+a397284ada4ea7a83e7c2bd0ef7bb6b793d60a50 data/pyrellium/tags/item/glide_enchantable.json
 5d05585512ba8ff2fb1df233dbcb211e7251833f data/pyrellium/tags/item/hats.json
 f298238b6f363dfabc82665227a8d385be62cbeb data/pyrellium/tags/item/mushroom_repair.json
 5df467dfd4e50361b10b7b659bd057822ec72666 data/pyrellium/tags/item/opal_repair.json
 280d860ee9c6d0c0d4d59eda026075ad5fb97732 data/pyrellium/tags/item/shaderoot_logs.json
+73e978f43aed97617799fe670fb6127ab0dce166 data/pyrellium/tags/item/wind_rider_enchantable.json

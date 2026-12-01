@@ -25,6 +25,7 @@ import java.util.function.Function;
 
 
 public class ModBlocks {
+    // Opal blocks
     public static final Block OPAL_BLOCK = registerBlock("opal_block", Block::new, AbstractBlock.Settings.copy(Blocks.AMETHYST_BLOCK));
     public static final Block SMALL_OPAL_BUD = registerBlock("small_opal_bud", properties -> new AmethystClusterBlock(3.0F, 8.0F, properties), AbstractBlock.Settings.copy(Blocks.SMALL_AMETHYST_BUD));
     public static final Block MEDIUM_OPAL_BUD = registerBlock("medium_opal_bud", properties -> new AmethystClusterBlock(4.0F, 10.0F, properties), AbstractBlock.Settings.copy(Blocks.MEDIUM_AMETHYST_BUD));
@@ -32,11 +33,13 @@ public class ModBlocks {
     public static final Block OPAL_CLUSTER = registerBlock("opal_cluster", properties -> new AmethystClusterBlock(7.0F, 10.0F, properties), AbstractBlock.Settings.copy(Blocks.AMETHYST_CLUSTER));
     public static final Block BUDDING_OPAL = registerBlock("budding_opal", properties -> new BuddingBlock(properties, SMALL_OPAL_BUD, MEDIUM_OPAL_BUD, LARGE_OPAL_BUD, OPAL_CLUSTER), AbstractBlock.Settings.copy(Blocks.BUDDING_AMETHYST));
 
+    // Gem misc
     public static final Block CLEAR_AMETHYST_BLOCK = registerBlock("clear_amethyst_block", TransparentBlock::new, AbstractBlock.Settings.copy(Blocks.AMETHYST_BLOCK).nonOpaque());
     public static final Block CLEAR_OPAL_BLOCK = registerBlock("clear_opal_block", TransparentBlock::new, AbstractBlock.Settings.copy(Blocks.AMETHYST_BLOCK).nonOpaque());
     public static final Block SLEEPING_AMETHYST_GEODIN = registerBlockWithoutBlockItem("sleeping_amethyst_geodin", properties -> new GeodinBlock(properties, Blocks.SMALL_AMETHYST_BUD, Blocks.MEDIUM_AMETHYST_BUD, Blocks.LARGE_AMETHYST_BUD, Blocks.AMETHYST_CLUSTER, Identifier.of("minecraft", "amethyst")), AbstractBlock.Settings.copy(Blocks.SMOOTH_BASALT));
     public static final Block SLEEPING_OPAL_GEODIN = registerBlockWithoutBlockItem("sleeping_opal_geodin", properties -> new GeodinBlock(properties, SMALL_OPAL_BUD, MEDIUM_OPAL_BUD, LARGE_OPAL_BUD, OPAL_CLUSTER, Identifier.of(Pyrellium.MOD_ID, "opal")), AbstractBlock.Settings.copy(Blocks.SMOOTH_BASALT));
 
+    // Quartz blocks
     public static final Block ROUGH_QUARTZ_BLOCK = registerBlock("rough_quartz_block", Block::new, AbstractBlock.Settings.copy(Blocks.QUARTZ_BLOCK));
     public static final Block SMALL_QUARTZ_BUD = registerBlock("small_quartz_bud", properties -> new AmethystClusterBlock(3.0F, 8.0F, properties), AbstractBlock.Settings.copy(Blocks.QUARTZ_BLOCK));
     public static final Block MEDIUM_QUARTZ_BUD = registerBlock("medium_quartz_bud", properties -> new AmethystClusterBlock(4.0F, 10.0F, properties), AbstractBlock.Settings.copy(Blocks.QUARTZ_BLOCK));
@@ -45,12 +48,14 @@ public class ModBlocks {
     public static final Block BUDDING_QUARTZ = registerBlock("budding_quartz", properties -> new BuddingBlock(properties, SMALL_QUARTZ_BUD, MEDIUM_QUARTZ_BUD, LARGE_QUARTZ_BUD, QUARTZ_CRYSTAL), AbstractBlock.Settings.copy(Blocks.BUDDING_AMETHYST));
     public static final Block SLEEPING_QUARTZ_GEODIN = registerBlockWithoutBlockItem("sleeping_quartz_geodin", properties -> new GeodinBlock(properties, SMALL_QUARTZ_BUD, MEDIUM_QUARTZ_BUD, LARGE_QUARTZ_BUD, QUARTZ_CRYSTAL, Identifier.of(Pyrellium.MOD_ID, "quartz")), AbstractBlock.Settings.copy(Blocks.SMOOTH_BASALT));
 
+    // Ice & Silk
     public static final Block FREEZING_ICE = registerBlock("freezing_ice", FreezingIceBlock::new, AbstractBlock.Settings.copy(Blocks.PACKED_ICE).nonOpaque());
     public static final Block PACKED_FREEZING_ICE = registerBlock("packed_freezing_ice", FreezingIceBlock::new, AbstractBlock.Settings.copy(Blocks.PACKED_ICE));
     public static final Block SILK_BLOCK = registerBlock("silk_block", Block::new, AbstractBlock.Settings.copy(Blocks.WHITE_WOOL));
     public static final Block SILK_CARPET = registerBlock("silk_carpet", CarpetBlock::new, AbstractBlock.Settings.copy(Blocks.MOSS_CARPET).sounds(BlockSoundGroup.WOOL).velocityMultiplier(0.4F).jumpVelocityMultiplier(0.5F));
     public static final Block HANGING_SILK = registerBlock("hanging_silk", HangingSilkBlock::new, AbstractBlock.Settings.create().ticksRandomly().noCollision().burnable().strength(0.75F).pistonBehavior(PistonBehavior.DESTROY));
 
+    // Mushroom wastes blocks
     public static final Block NETHERRACK_MYCELIUM = registerBlock("netherrack_mycelium", properties -> new GrowFeatureBlock(properties, RegistryKey.of(RegistryKeys.CONFIGURED_FEATURE, Identifier.of(Pyrellium.MOD_ID, "mushroom_wastes_vegetation_bonemeal"))), AbstractBlock.Settings.copy(Blocks.CRIMSON_NYLIUM));
     public static final Block BROWN_BOUNCESHROOM = registerBlock("brown_bounceshroom", properties -> new BounceMushroomBlock(properties, Config.instance().blocks.brown_bounceshroom_bounce), AbstractBlock.Settings.copy(Blocks.BROWN_MUSHROOM_BLOCK));
     public static final Block RED_BOUNCESHROOM = registerBlock("red_bounceshroom", properties -> new BounceMushroomBlock(properties, Config.instance().blocks.red_bounceshroom_bounce), AbstractBlock.Settings.copy(Blocks.RED_MUSHROOM_BLOCK));
@@ -60,16 +65,20 @@ public class ModBlocks {
     public static final Block RED_SHELF_MUSHROOM = registerBlock("red_shelf_mushroom", RedShelfMushroomBlock::new, AbstractBlock.Settings.copy(Blocks.RED_MUSHROOM));
     public static final Block SPORES = registerBlock("spores", SporesBlock::new, AbstractBlock.Settings.copy(Blocks.COBWEB).strength(-1.0F).sounds(BlockSoundGroup.FROGSPAWN));
 
+    // Misc zone
     public static final Block BASALT_IRON_ORE = registerBlock("basalt_iron_ore", PillarBlock::new, AbstractBlock.Settings.copy(Blocks.BASALT));
+    public static final Block BASALT_VENT = registerBlock("basalt_vent", BasaltVentBlock::new, AbstractBlock.Settings.copy(Blocks.BASALT));
     public static final Block HEADSTONE = registerBlock("headstone", properties -> new HeadStoneBlock(WoodType.OAK, properties), AbstractBlock.Settings.create().mapColor(Blocks.STONE.getDefaultMapColor()).instrument(NoteBlockInstrument.BASS).solid().nonOpaque().strength(1.5F, 6.0F));
     public static final Block CHAIN_FENCE = registerBlock("chain_fence", ChainFenceBlock::new, AbstractBlock.Settings.copy(Blocks.IRON_BARS));
     public static final Block BONE = registerBlockWithoutBlockItem("bone", BoneItemBlock::new, AbstractBlock.Settings.copy(Blocks.BONE_BLOCK).nonOpaque());
+    public static final Block SPIKED_BONE = registerBlock("spiked_bone", SpikedBoneBlock::new, AbstractBlock.Settings.copy(Blocks.BONE_BLOCK).nonOpaque());
     public static final Block BOMB_PLANT = registerBlock("bomb_plant", BombPlantBlock::new, AbstractBlock.Settings.create().mapColor(MapColor.DARK_GREEN).noCollision().breakInstantly().sounds(BlockSoundGroup.GRASS).pistonBehavior(PistonBehavior.DESTROY));
     public static final Block BLACKSTONE_ROCK = registerPlaceableOnWaterBlock("blackstone_rock", CarpetBlock::new, AbstractBlock.Settings.copy(Blocks.BLACKSTONE).nonOpaque());
 
+    // Burning woods blocks
     public static final WoodType BURNING = WoodTypeBuilder.copyOf(WoodType.OAK).register(Identifier.of(Pyrellium.MOD_ID, "burning"), new BlockSetType("burning"));
     public static final Block BURNING_NYLIUM = registerBlock("burning_nylium", properties -> new GrowFeatureBlock(properties, RegistryKey.of(RegistryKeys.CONFIGURED_FEATURE, Identifier.of(Pyrellium.MOD_ID, "burning_grove_vegetation_bonemeal"))), AbstractBlock.Settings.copy(Blocks.CRIMSON_NYLIUM));
-    public static final Block BURNING_LEAVES = registerBlock("burning_leaves", properties -> new ModLeavesBlock(properties, 7, 0.0F, ParticleTypes.CHERRY_LEAVES), AbstractBlock.Settings.copy(Blocks.OAK_LEAVES));
+    public static final Block BURNING_LEAVES = registerBlock("burning_leaves", properties -> new ModLeavesBlock(properties, 9, 0.0F, ParticleTypes.CHERRY_LEAVES), AbstractBlock.Settings.copy(Blocks.OAK_LEAVES));
     public static final Block BURNING_SAPLING = registerBlock("burning_sapling", properties -> new NetherSaplingBlock(new ModSaplingGenerator().BURNING, properties), AbstractBlock.Settings.copy(Blocks.OAK_SAPLING));
     public static final Block POTTED_BURNING_SAPLING = registerBlockWithoutBlockItem("potted_burning_sapling", properties -> new FlowerPotBlock(ModBlocks.BURNING_SAPLING, properties), AbstractBlock.Settings.copy(Blocks.POTTED_OAK_SAPLING));
     public static final Block BURNING_LOG = registerBlock("burning_log", PillarBlock::new, AbstractBlock.Settings.copy(Blocks.CRIMSON_STEM).sounds(BlockSoundGroup.WOOD));
@@ -96,17 +105,17 @@ public class ModBlocks {
     public static final Block POTTED_PYROLILY = registerBlockWithoutBlockItem("potted_pyrolily", properties -> new FlowerPotBlock(ModBlocks.PYROLILY, properties), AbstractBlock.Settings.copy(Blocks.POTTED_POPPY).luminance((state) -> 7));
     public static final Block BURNING_SHELF = registerBlock("burning_shelf", ShelfBlock::new, AbstractBlock.Settings.copy(BURNING_PLANKS));
 
-    /// Registry order being an ass
+    // Burning woods items
     public static final Item BURNING_SIGN_ITEM = ModItems.registerItem("burning_sign", settings -> new SignItem(ModBlocks.BURNING_SIGN, ModBlocks.BURNING_WALL_SIGN, (settings.maxCount(16))));
     public static final Item BURNING_HANGING_SIGN_ITEM = ModItems.registerItem("burning_hanging_sign", settings -> new HangingSignItem(ModBlocks.BURNING_HANGING_SIGN, ModBlocks.BURNING_WALL_HANGING_SIGN, (settings.maxCount(16))));
     public static final Item BURNING_BOAT = ModItems.registerItem("burning_boat", settings -> new BoatItem(ModEntities.BURNING_BOAT, (settings.maxCount(1))));
     public static final Item BURNING_CHEST_BOAT = ModItems.registerItem("burning_chest_boat", settings -> new BoatItem(ModEntities.BURNING_CHEST_BOAT, (settings.maxCount(1))));
 
-    /// Back to the blocks
+    // Ghostly woods blocks
     public static final WoodType SHADEROOT = WoodTypeBuilder.copyOf(WoodType.OAK).register(Identifier.of(Pyrellium.MOD_ID, "shaderoot"), new BlockSetType("shaderoot"));
     public static final Block DRAINED_SOUL_SOIL = registerBlock("drained_soul_soil", properties -> new GrowFeatureBlock(properties, RegistryKey.of(RegistryKeys.CONFIGURED_FEATURE, Identifier.of(Pyrellium.MOD_ID, "ghost_forest_vegetation_bonemeal"))), AbstractBlock.Settings.copy(Blocks.SOUL_SOIL));
-    public static final Block GHOSTLY_LEAVES = registerBlock("ghostly_leaves", properties -> new ModLeavesBlock(properties, 10, 0.0F, ParticleTypes.CHERRY_LEAVES), AbstractBlock.Settings.copy(Blocks.OAK_LEAVES));
-    public static final Block FLOWERING_GHOSTLY_LEAVES = registerBlock("flowering_ghostly_leaves", properties -> new ModLeavesBlock(properties, 10, 0.0F, ParticleTypes.CHERRY_LEAVES), AbstractBlock.Settings.copy(Blocks.OAK_LEAVES).luminance((state) -> 4));
+    public static final Block GHOSTLY_LEAVES = registerBlock("ghostly_leaves", properties -> new ModLeavesBlock(properties, 12, 0.0F, ParticleTypes.CHERRY_LEAVES), AbstractBlock.Settings.copy(Blocks.OAK_LEAVES));
+    public static final Block FLOWERING_GHOSTLY_LEAVES = registerBlock("flowering_ghostly_leaves", properties -> new ModLeavesBlock(properties, 12, 0.0F, ParticleTypes.CHERRY_LEAVES), AbstractBlock.Settings.copy(Blocks.OAK_LEAVES).luminance((state) -> 4));
     public static final Block SHADEROOT_SAPLING = registerBlock("shaderoot_sapling", properties -> new NetherSaplingBlock(new ModSaplingGenerator().SHADEROOT, properties), AbstractBlock.Settings.copy(Blocks.OAK_SAPLING));
     public static final Block POTTED_SHADEROOT_SAPLING = registerBlockWithoutBlockItem("potted_shaderoot_sapling", properties -> new FlowerPotBlock(ModBlocks.SHADEROOT_SAPLING, properties), AbstractBlock.Settings.copy(Blocks.POTTED_OAK_SAPLING));
     public static final Block SHADEROOT_LOG = registerBlock("shaderoot_log", PillarBlock::new, AbstractBlock.Settings.copy(Blocks.WARPED_STEM).sounds(BlockSoundGroup.WOOD));
@@ -132,7 +141,7 @@ public class ModBlocks {
     public static final Block WISPBLOOM = registerBlock("wispbloom", NetherFlowerBedBlock::new, AbstractBlock.Settings.copy(Blocks.PINK_PETALS).luminance((state) -> 4));
     public static final Block SHADEROOT_SHELF = registerBlock("shaderoot_shelf", ShelfBlock::new, AbstractBlock.Settings.copy(SHADEROOT_PLANKS));
 
-    /// More Items
+    // Ghostly woods items
     public static final Item SHADEROOT_SIGN_ITEM = ModItems.registerItem("shaderoot_sign", settings -> new SignItem(ModBlocks.SHADEROOT_SIGN, ModBlocks.SHADEROOT_WALL_SIGN, (settings.maxCount(16))));
     public static final Item SHADEROOT_HANGING_SIGN_ITEM = ModItems.registerItem("shaderoot_hanging_sign", settings -> new HangingSignItem(ModBlocks.SHADEROOT_HANGING_SIGN, ModBlocks.SHADEROOT_WALL_HANGING_SIGN, (settings.maxCount(16))));
     public static final Item SHADEROOT_BOAT = ModItems.registerItem("shaderoot_boat", settings -> new BoatItem(ModEntities.SHADEROOT_BOAT, (settings.maxCount(1))));

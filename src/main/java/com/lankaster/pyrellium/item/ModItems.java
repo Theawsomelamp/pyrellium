@@ -23,6 +23,7 @@ public class ModItems {
     public static final Item OPAL_ARROW = registerItem("opal_arrow", CrystalArrowItem::new);
     public static final Item BOMB_FLOWER = registerItem("bomb_flower", setting -> new BombFlowerItem((setting.maxCount(16))));
     public static final Item MUSHROOM_CAP = registerItem("mushroom_cap", setting -> new DescriptiveItem(setting.armor(ModArmorMaterials.MUSHROOM_ARMOR_MATERIAL, EquipmentType.HELMET)));
+    public static final Item SILK_UMBRELLA = registerItem("silk_umbrella", settings ->  new DescriptiveItem(settings.maxCount(1).maxDamage(128)));
     public static final Item GEODIN_SPAWN_EGG = registerItem("geodin_spawn_egg", setting -> new SpawnEggItem(setting.spawnEgg(ModEntities.GEODIN)));
 
 

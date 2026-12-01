@@ -1,17 +1,27 @@
 package com.lankaster.pyrellium.block;
 
 import net.minecraft.block.*;
+import net.minecraft.fluid.FluidState;
+import net.minecraft.fluid.Fluids;
+import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.state.StateManager;
+import net.minecraft.state.property.BooleanProperty;
+import net.minecraft.state.property.Properties;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.WorldView;
+import org.jetbrains.annotations.Nullable;
 
-public class BoneItemBlock extends FlowerbedBlock {
+public class BoneItemBlock extends FlowerbedBlock implements Waterloggable {
+    public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
+
     public BoneItemBlock(Settings settings) {
         super(settings);
+        this.setDefaultState((this.stateManager.getDefaultState()).with(WATERLOGGED, false));
     }
 
     public ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state, boolean includeData) {
@@ -27,7 +37,22 @@ public class BoneItemBlock extends FlowerbedBlock {
         return Block.createCuboidShape(0.0F, 0.0F, 0.0F, 16.0F, 1.0F, 16.0F);
     }
 
+    @Override
+    public @Nullable BlockState getPlacementState(ItemPlacementContext ctx) {
+        FluidState fluidState = ctx.getWorld().getFluidState(ctx.getBlockPos());
+        return super.getPlacementState(ctx).with(WATERLOGGED, fluidState.isOf(Fluids.WATER));
+    }
+
+    public FluidState getFluidState(BlockState state) {
+        return state.get(WATERLOGGED) ? Fluids.WATER.getStill(false) : super.getFluidState(state);
+    }
+
     public boolean isFertilizable(WorldView world, BlockPos pos, BlockState state) {
         return false;
+    }
+
+    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+        super.appendProperties(builder);
+        builder.add(WATERLOGGED);
     }
 }

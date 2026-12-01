@@ -101,6 +101,15 @@ public class ItemTagDataGen extends FabricTagProvider.ItemTagProvider{
                 Items.QUARTZ
         );
 
+        valueLookupBuilder(Identifier.of(Pyrellium.MOD_ID, "wind_rider_enchantable")).add(
+                Items.ELYTRA,
+                ModItems.SILK_UMBRELLA
+        );
+
+        valueLookupBuilder(Identifier.of(Pyrellium.MOD_ID, "glide_enchantable")).add(
+                ModItems.SILK_UMBRELLA
+        );
+
         valueLookupBuilder(Identifier.of(Pyrellium.MOD_ID, "hats")).add(
                 ModItems.OPAL_TIARA,
                 ModItems.MUSHROOM_CAP

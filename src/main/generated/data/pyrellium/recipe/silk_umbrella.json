@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "pyrellium:silk_block",
+    "B": "pyrellium:silk_carpet",
+    "C": "minecraft:blaze_rod"
+  },
+  "pattern": [
+    "BAB",
+    " C ",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "pyrellium:silk_umbrella"
+  }
+}
