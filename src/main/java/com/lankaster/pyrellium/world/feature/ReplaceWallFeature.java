@@ -1,13 +1,10 @@
 package com.lankaster.pyrellium.world.feature;
 
 import com.mojang.serialization.Codec;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import org.jetbrains.annotations.Nullable;
@@ -21,10 +18,8 @@ public class ReplaceWallFeature extends Feature<ReplaceWallFeatureConfig> {
     public boolean place(FeaturePlaceContext<ReplaceWallFeatureConfig> context){
         ReplaceWallFeatureConfig replaceWallFeatureConfig = context.config();
         WorldGenLevel structureWorldAccess = context.level();
-        BlockPos origin = context.origin();
         RandomSource random = context.random();
-        Block block = replaceWallFeatureConfig.target().getState(random, origin).getBlock();
-        BlockPos blockPos = moveDownToTarget(structureWorldAccess, context.origin().mutable().clamp(Direction.Axis.Y, structureWorldAccess.getMinBuildHeight() + 1, structureWorldAccess.getMaxBuildHeight() - 1), block);
+        BlockPos blockPos = moveDownToTarget(replaceWallFeatureConfig, structureWorldAccess, context.origin().mutable().clamp(Direction.Axis.Y, structureWorldAccess.getMinBuildHeight() + 1, structureWorldAccess.getMaxBuildHeight() - 1));
         if (blockPos == null) {
             return false;
         } else {
@@ -39,8 +34,7 @@ public class ReplaceWallFeature extends Feature<ReplaceWallFeatureConfig> {
                     break;
                 }
 
-                BlockState blockState = structureWorldAccess.getBlockState(blockPos2);
-                if (blockState.is(block)) {
+                if (replaceWallFeatureConfig.target().test(structureWorldAccess, blockPos2)) {
                     for (Direction direction : Direction.values()) {
                         BlockPos blockPos3 = blockPos2.relative(direction);
                         if (structureWorldAccess.getBlockState(blockPos3).canBeReplaced()) {
@@ -56,10 +50,9 @@ public class ReplaceWallFeature extends Feature<ReplaceWallFeatureConfig> {
     }
 
     @Nullable
-    private static BlockPos moveDownToTarget(LevelAccessor world, BlockPos.MutableBlockPos mutablePos, Block target) {
+    private static BlockPos moveDownToTarget(ReplaceWallFeatureConfig config, WorldGenLevel world, BlockPos.MutableBlockPos mutablePos) {
         while(mutablePos.getY() > world.getMinBuildHeight() + 1) {
-            BlockState blockState = world.getBlockState(mutablePos);
-            if (blockState.is(target)) {
+            if (config.target().test(world, mutablePos)) {
                 return mutablePos;
             }
 

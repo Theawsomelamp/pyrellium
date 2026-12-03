@@ -22,6 +22,7 @@ public class ModItems {
     public static final DeferredItem<Item> OPAL_ARROW = registerItem("opal_arrow", () -> new CrystalArrowItem(new Item.Properties()));
     public static final DeferredItem<Item> BOMB_FLOWER = registerItem("bomb_flower", () -> new BombFlowerItem((new Item.Properties()).stacksTo(16)));
     public static final DeferredItem<Item> MUSHROOM_CAP = registerItem("mushroom_cap", () -> new DescriptiveArmorItem(ModArmorMaterials.MUSHROOM_ARMOR_MATERIAL, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(7))));
+    public static final DeferredItem<Item> SILK_UMBRELLA = registerItem("silk_umbrella", () -> new DescriptiveItem(new Item.Properties().stacksTo(1).durability(128)));
     public static final DeferredItem<Item> GEODIN_SPAWN_EGG = registerItem("geodin_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.GEODIN, 10066840, 5652608, new Item.Properties()));
 
 

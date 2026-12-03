@@ -27,6 +27,7 @@ public class ModItemGroups {
                         output.accept(ModItems.OPAL_ARROW);
                         output.accept(ModItems.BOMB_FLOWER);
                         output.accept(ModItems.MUSHROOM_CAP);
+                        output.accept(ModItems.SILK_UMBRELLA);
                         output.accept(ModItems.GEODIN_SPAWN_EGG);
 
                         output.accept(ModBlocks.OPAL_BLOCK);
@@ -55,8 +56,10 @@ public class ModItemGroups {
                         output.accept(ModBlocks.RED_SHELF_MUSHROOM);
                         output.accept(ModBlocks.SPORES);
                         output.accept(ModBlocks.BASALT_IRON_ORE);
+                        output.accept(ModBlocks.BASALT_VENT);
                         output.accept(ModBlocks.HEADSTONE);
                         output.accept(ModBlocks.CHAIN_FENCE);
+                        output.accept(ModBlocks.SPIKED_BONE);
                         output.accept(ModBlocks.BOMB_PLANT);
                         output.accept(ModBlocks.BLACKSTONE_ROCK);
                         output.accept(ModBlocks.BURNING_NYLIUM);

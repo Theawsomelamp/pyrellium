@@ -25,7 +25,8 @@ public class Pyrellium {
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	public Pyrellium(IEventBus modEventBus) {
-		ConfigHandler.load(FMLPaths.CONFIGDIR.get().resolve("pyrellium.json"));
+		ConfigHandler.registerEntries();
+		ConfigHandler.load(FMLPaths.CONFIGDIR.get().resolve("pyrellium.json5"));
 		NeoForge.EVENT_BUS.addListener(PyrelliumReloadListener::registerServerDatapack);
 		PyrelliumCustomData.register();
 

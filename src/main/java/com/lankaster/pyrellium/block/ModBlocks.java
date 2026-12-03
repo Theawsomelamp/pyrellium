@@ -52,6 +52,7 @@ import java.util.function.Supplier;
 public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Pyrellium.MOD_ID);
 
+    // Opal blocks
     public static final DeferredBlock<Block> OPAL_BLOCK = registerBlock("opal_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK)));
     public static final DeferredBlock<Block> SMALL_OPAL_BUD = registerBlock("small_opal_bud", () -> new AmethystClusterBlock(5, 3, BlockBehaviour.Properties.ofFullCopy(Blocks.SMALL_AMETHYST_BUD)));
     public static final DeferredBlock<Block> MEDIUM_OPAL_BUD = registerBlock("medium_opal_bud", () -> new AmethystClusterBlock(4, 3, BlockBehaviour.Properties.ofFullCopy(Blocks.MEDIUM_AMETHYST_BUD)));
@@ -59,11 +60,13 @@ public class ModBlocks {
     public static final DeferredBlock<Block> OPAL_CLUSTER = registerBlock("opal_cluster", () -> new AmethystClusterBlock(7, 3, BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_CLUSTER)));
     public static final DeferredBlock<Block> BUDDING_OPAL = registerBlock("budding_opal", () -> new BuddingBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BUDDING_AMETHYST), SMALL_OPAL_BUD.get(), MEDIUM_OPAL_BUD.get(), LARGE_OPAL_BUD.get(), OPAL_CLUSTER.get()));
 
+    // Gem misc
     public static final DeferredBlock<Block> CLEAR_AMETHYST_BLOCK = registerBlock("clear_amethyst_block", () -> new TransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK).noOcclusion()));
     public static final DeferredBlock<Block> CLEAR_OPAL_BLOCK = registerBlock("clear_opal_block", () -> new TransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK).noOcclusion()));
     public static final DeferredBlock<Block> SLEEPING_AMETHYST_GEODIN = registerBlockWithoutBlockItem("sleeping_amethyst_geodin", () -> new GeodinBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_BASALT), Blocks.SMALL_AMETHYST_BUD, Blocks.MEDIUM_AMETHYST_BUD, Blocks.LARGE_AMETHYST_BUD, Blocks.AMETHYST_CLUSTER, ResourceLocation.fromNamespaceAndPath("minecraft", "amethyst")));
     public static final DeferredBlock<Block> SLEEPING_OPAL_GEODIN = registerBlockWithoutBlockItem("sleeping_opal_geodin", () -> new GeodinBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_BASALT), SMALL_OPAL_BUD.get(), MEDIUM_OPAL_BUD.get(), LARGE_OPAL_BUD.get(), OPAL_CLUSTER.get(), ResourceLocation.fromNamespaceAndPath(Pyrellium.MOD_ID, "opal")));
 
+    // Quartz blocks
     public static final DeferredBlock<Block> ROUGH_QUARTZ_BLOCK = registerBlock("rough_quartz_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK)));
     public static final DeferredBlock<Block> SMALL_QUARTZ_BUD = registerBlock("small_quartz_bud", () -> new AmethystClusterBlock(5, 3, BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK)));
     public static final DeferredBlock<Block> MEDIUM_QUARTZ_BUD = registerBlock("medium_quartz_bud", () -> new AmethystClusterBlock(4, 3, BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK)));
@@ -72,12 +75,14 @@ public class ModBlocks {
     public static final DeferredBlock<Block> BUDDING_QUARTZ = registerBlock("budding_quartz", () -> new BuddingBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BUDDING_AMETHYST), SMALL_QUARTZ_BUD.get(), MEDIUM_QUARTZ_BUD.get(), LARGE_QUARTZ_BUD.get(), QUARTZ_CRYSTAL.get()));
     public static final DeferredBlock<Block> SLEEPING_QUARTZ_GEODIN = registerBlockWithoutBlockItem("sleeping_quartz_geodin", () -> new GeodinBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_BASALT), SMALL_QUARTZ_BUD.get(), MEDIUM_QUARTZ_BUD.get(), LARGE_QUARTZ_BUD.get(), QUARTZ_CRYSTAL.get(), ResourceLocation.fromNamespaceAndPath(Pyrellium.MOD_ID, "quartz")));
 
+    // Ice & Silk
     public static final DeferredBlock<Block> FREEZING_ICE = registerBlock("freezing_ice", () -> new FreezingIceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE).noOcclusion()));
     public static final DeferredBlock<Block> PACKED_FREEZING_ICE = registerBlock("packed_freezing_ice", () -> new FreezingIceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE)));
     public static final DeferredBlock<Block> SILK_BLOCK = registerBlock("silk_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL)));
     public static final DeferredBlock<Block> SILK_CARPET = registerBlock("silk_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_CARPET).sound(SoundType.WOOL).speedFactor(0.4F).jumpFactor(0.5F)));
     public static final DeferredBlock<Block> HANGING_SILK = registerBlock("hanging_silk", () -> new HangingSilkBlock(BlockBehaviour.Properties.of().randomTicks().noCollission().ignitedByLava().strength(0.75F).pushReaction(PushReaction.DESTROY)));
 
+    // Mushroom wastes blocks
     public static final DeferredBlock<Block> NETHERRACK_MYCELIUM = registerBlock("netherrack_mycelium", () -> new GrowFeatureBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_NYLIUM), ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(Pyrellium.MOD_ID, "mushroom_wastes_vegetation_bonemeal"))));
     public static final DeferredBlock<Block> BROWN_BOUNCESHROOM = registerBlock("brown_bounceshroom", () -> new BounceMushroomBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM_BLOCK), Config.instance().blocks.brown_bounceshroom_bounce));
     public static final DeferredBlock<Block> RED_BOUNCESHROOM = registerBlock("red_bounceshroom", () -> new BounceMushroomBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RED_MUSHROOM_BLOCK), Config.instance().blocks.red_bounceshroom_bounce));
@@ -87,16 +92,20 @@ public class ModBlocks {
     public static final DeferredBlock<Block> RED_SHELF_MUSHROOM = registerBlock("red_shelf_mushroom", () -> new RedShelfMushroomBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RED_MUSHROOM)));
     public static final DeferredBlock<Block> SPORES = registerBlock("spores", () -> new SporesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COBWEB).strength(-1.0F).sound(SoundType.FROGSPAWN)));
 
+    // Misc zone
     public static final DeferredBlock<Block> BASALT_IRON_ORE = registerBlock("basalt_iron_ore", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BASALT)));
+    public static final DeferredBlock<Block> BASALT_VENT = registerBlock("basalt_vent", () -> new BasaltVentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BASALT)));
     public static final DeferredBlock<Block> HEADSTONE = registerBlock("headstone", () -> new HeadStoneBlock(WoodType.OAK, BlockBehaviour.Properties.of().mapColor(Blocks.STONE.defaultMapColor()).instrument(NoteBlockInstrument.BASS).forceSolidOn().noOcclusion().strength(1.5F, 6.0F)));
     public static final DeferredBlock<Block> CHAIN_FENCE = registerBlock("chain_fence", () -> new ChainFenceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BARS)));
     public static final DeferredBlock<Block> BONE = registerBlockWithoutBlockItem("bone", () -> new BoneItemBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BONE_BLOCK)));
+    public static final DeferredBlock<Block> SPIKED_BONE = registerBlock("spiked_bone", () -> new SpikedBoneBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BONE_BLOCK)));
     public static final DeferredBlock<Block> BOMB_PLANT = registerBlock("bomb_plant", () -> new BombPlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<Block> BLACKSTONE_ROCK = registerPlaceableOnWaterBlock("blackstone_rock", () -> new CarpetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BLACKSTONE).noOcclusion()));
 
+    // Burning woods blocks
     public static final WoodType BURNING = WoodType.register(new WoodType(ResourceLocation.fromNamespaceAndPath(Pyrellium.MOD_ID, "burning").toString(), new BlockSetType("burning")));
     public static final DeferredBlock<Block> BURNING_NYLIUM = registerBlock("burning_nylium", () -> new GrowFeatureBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_NYLIUM), ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(Pyrellium.MOD_ID, "burning_grove_vegetation_bonemeal"))));
-    public static final DeferredBlock<Block> BURNING_LEAVES = registerBlock("burning_leaves", () -> new ModLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES), 7));
+    public static final DeferredBlock<Block> BURNING_LEAVES = registerBlock("burning_leaves", () -> new ModLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES), 9));
     public static final DeferredBlock<Block> BURNING_SAPLING = registerBlock("burning_sapling", () -> new NetherSaplingBlock(new ModSaplingGenerator().BURNING, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
     public static final DeferredBlock<Block> POTTED_BURNING_SAPLING = registerBlockWithoutBlockItem("potted_burning_sapling", () -> new FlowerPotBlock(ModBlocks.BURNING_SAPLING.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_OAK_SAPLING)));
     public static final DeferredBlock<Block> BURNING_LOG = registerBlock("burning_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRIMSON_STEM).sound(SoundType.WOOD)) {
@@ -142,17 +151,17 @@ public class ModBlocks {
     public static final DeferredBlock<Block> PYROLILY = registerBlock("pyrolily", () -> new BurningFlowerBlock(MobEffects.FIRE_RESISTANCE, 5, BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY).lightLevel((state) -> 9)));
     public static final DeferredBlock<Block> POTTED_PYROLILY = registerBlockWithoutBlockItem("potted_pyrolily", () -> new FlowerPotBlock(ModBlocks.PYROLILY.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_POPPY).lightLevel((state) -> 7)));
 
-    /// Registry order being an ass
+    // Burning woods items
     public static final DeferredItem<Item> BURNING_SIGN_ITEM = ModItems.registerItem("burning_sign", () -> new SignItem((new Item.Properties().stacksTo(16)), ModBlocks.BURNING_SIGN.get(), ModBlocks.BURNING_WALL_SIGN.get()));
     public static final DeferredItem<Item> BURNING_HANGING_SIGN_ITEM = ModItems.registerItem("burning_hanging_sign", () -> new HangingSignItem(ModBlocks.BURNING_HANGING_SIGN.get(), ModBlocks.BURNING_WALL_HANGING_SIGN.get(), (new net.minecraft.world.item.Item.Properties().stacksTo(16))));
     public static final DeferredItem<Item> BURNING_BOAT = ModItems.registerItem("burning_boat", () -> new ModBoatItem(false, ModBoatEntity.Type.BURNING, ModChestBoatEntity.Type.BURNING, (new net.minecraft.world.item.Item.Properties()).stacksTo(1)));
     public static final DeferredItem<Item> BURNING_CHEST_BOAT = ModItems.registerItem("burning_chest_boat", () -> new ModBoatItem(true, ModBoatEntity.Type.BURNING, ModChestBoatEntity.Type.BURNING, (new net.minecraft.world.item.Item.Properties()).stacksTo(1)));
 
-    /// Back to the blocks
+    // Ghostly woods blocks
     public static final WoodType SHADEROOT = WoodType.register(new WoodType(ResourceLocation.fromNamespaceAndPath(Pyrellium.MOD_ID, "shaderoot").toString(), new BlockSetType("shaderoot")));
     public static final DeferredBlock<Block> DRAINED_SOUL_SOIL = registerBlock("drained_soul_soil", () -> new GrowFeatureBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SOUL_SOIL), ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(Pyrellium.MOD_ID, "ghost_forest_vegetation_bonemeal"))));
-    public static final DeferredBlock<Block> GHOSTLY_LEAVES = registerBlock("ghostly_leaves", () -> new ModLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES), 10));
-    public static final DeferredBlock<Block> FLOWERING_GHOSTLY_LEAVES = registerBlock("flowering_ghostly_leaves", () -> new ModLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).lightLevel((state) -> 4), 10));
+    public static final DeferredBlock<Block> GHOSTLY_LEAVES = registerBlock("ghostly_leaves", () -> new ModLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES), 12));
+    public static final DeferredBlock<Block> FLOWERING_GHOSTLY_LEAVES = registerBlock("flowering_ghostly_leaves", () -> new ModLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).lightLevel((state) -> 4), 12));
     public static final DeferredBlock<Block> SHADEROOT_SAPLING = registerBlock("shaderoot_sapling", () -> new NetherSaplingBlock(new ModSaplingGenerator().SHADEROOT, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
     public static final DeferredBlock<Block> POTTED_SHADEROOT_SAPLING = registerBlockWithoutBlockItem("potted_shaderoot_sapling", () -> new FlowerPotBlock(ModBlocks.SHADEROOT_SAPLING.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_OAK_SAPLING)));
     public static final DeferredBlock<Block> SHADEROOT_LOG = registerBlock("shaderoot_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WARPED_STEM).sound(SoundType.WOOD)) {
@@ -197,7 +206,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> GHOSTLY_VINES = registerBlock("ghostly_vines", () -> new HangingVinesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TWISTING_VINES).lightLevel((state) -> 4)));
     public static final DeferredBlock<Block> WISPBLOOM = registerBlock("wispbloom", () -> new NetherFlowerBedBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_PETALS).lightLevel((state) -> 4)));
 
-    /// More Items
+    // Ghostly woods items
     public static final DeferredItem<Item> SHADEROOT_SIGN_ITEM = ModItems.registerItem("shaderoot_sign", () -> new SignItem((new net.minecraft.world.item.Item.Properties().stacksTo(16)), ModBlocks.SHADEROOT_SIGN.get(), ModBlocks.SHADEROOT_WALL_SIGN.get()));
     public static final DeferredItem<Item> SHADEROOT_HANGING_SIGN_ITEM = ModItems.registerItem("shaderoot_hanging_sign", () -> new HangingSignItem(ModBlocks.SHADEROOT_HANGING_SIGN.get(), ModBlocks.SHADEROOT_WALL_HANGING_SIGN.get(), (new net.minecraft.world.item.Item.Properties().stacksTo(16))));
     public static final DeferredItem<Item> SHADEROOT_BOAT = ModItems.registerItem("shaderoot_boat", () -> new ModBoatItem(false, ModBoatEntity.Type.SHADEROOT, ModChestBoatEntity.Type.SHADEROOT, (new net.minecraft.world.item.Item.Properties()).stacksTo(1)));

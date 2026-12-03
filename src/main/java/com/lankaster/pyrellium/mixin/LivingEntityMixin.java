@@ -1,10 +1,12 @@
 package com.lankaster.pyrellium.mixin;
 
 import com.google.gson.JsonSyntaxException;
+import com.lankaster.pyrellium.Pyrellium;
 import com.lankaster.pyrellium.compat.CuriosCompat;
 import com.lankaster.pyrellium.config.Config;
 import com.lankaster.pyrellium.enchant.ModEnchants;
 import com.lankaster.pyrellium.item.ModItems;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.entity.Entity;
@@ -23,12 +25,15 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
@@ -40,6 +45,22 @@ import java.util.Optional;
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
     @Shadow public abstract ItemStack getItemBySlot(EquipmentSlot slot);
+
+    @Unique
+    int flyingTicks = 0;
+
+    @Unique
+    private boolean isHoldingUmbrella() {
+        return (getItemBySlot(EquipmentSlot.MAINHAND).is(ModItems.SILK_UMBRELLA) || getItemBySlot(EquipmentSlot.OFFHAND).is(ModItems.SILK_UMBRELLA));
+    }
+
+    @Unique
+    private EquipmentSlot getUmbrellaHand() {
+        if (getItemBySlot(EquipmentSlot.MAINHAND).is(ModItems.SILK_UMBRELLA)) {
+            return EquipmentSlot.MAINHAND;
+        }
+        return EquipmentSlot.OFFHAND;
+    }
 
     @ModifyVariable(method = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z", at = @At("HEAD"), argsOnly = true)
     private MobEffectInstance poisonInHalf(MobEffectInstance original) {
@@ -84,6 +105,64 @@ public abstract class LivingEntityMixin {
                     target.getCommandSenderWorld().addParticle(ParticleTypes.SWEEP_ATTACK, target.getX(), target.getY(), target.getZ(), 0.0F, 0.0F, 0.0F);
                     target.getCommandSenderWorld().playSound(null, target.blockPosition(), SoundEvents.TRIDENT_HIT, SoundSource.PLAYERS, 0.8F, 0.5F);
                 }
+            }
+        }
+    }
+
+    @ModifyVariable(method = "travel", at = @At("STORE"), ordinal = 0)
+    public double modifyFallingVelocity(double d) {
+        LivingEntity entity = ((LivingEntity) (Object) this);
+        if(entity.getDeltaMovement().y > 0D) {
+            return d;
+        }
+
+        if(isHoldingUmbrella() || (entity.isFallFlying() && Config.instance().misc.elytra_catch_updrafts)) {
+            for(int i = -1; i < 5; ++i) {
+                BlockState state = entity.getCommandSenderWorld().getBlockState(entity.blockPosition().below(i + 1));
+                double velocity = -Config.instance().misc.updraft_velocity;
+                if (state.is(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(Pyrellium.MOD_ID, "updraft_blocks")))) {
+                    Optional<Boolean> lit = state.getOptionalValue(BlockStateProperties.LIT);
+                    if (lit.isPresent() && lit.get() == false) {
+                        return d;
+                    }
+                    entity.resetFallDistance();
+                    entity.getCommandSenderWorld().playSound(null, entity.blockPosition(), SoundEvents.LAVA_EXTINGUISH, SoundSource.PLAYERS, 0.4F, 2.0F);
+                    Holder<Enchantment> entry = entity.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(ModEnchants.WIND_RIDER);
+
+                    if (EnchantmentHelper.getEnchantmentLevel(entry, entity) >= 1) {
+                        int level = (EnchantmentHelper.getEnchantmentLevel(entry, entity));
+                        float velocityPerLevel = Config.instance().enchants.wind_rider.added_updraft_velocity_per_level;
+                        velocity -= (level * velocityPerLevel);
+                    }
+
+                    return entity.isFallFlying() ? velocity * 2 : velocity;
+                } else if (!state.isAir()) {
+                    i = 6;
+                }
+            }
+
+            if (isHoldingUmbrella()) {
+                entity.checkSlowFallDistance();
+                Holder<Enchantment> entry = entity.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(ModEnchants.GLIDE);
+                boolean hasGlide = EnchantmentHelper.getEnchantmentLevel(entry, entity) >= 1;
+                return hasGlide ? 0.005 : Math.max(d - (entity.fallDistance / 10), 0.01);
+            }
+        }
+        return d;
+    }
+
+    @Inject(method = "aiStep", at = @At("TAIL"))
+    public void tickSilkUmbrella(CallbackInfo ci) {
+        if (isHoldingUmbrella()) {
+            LivingEntity entity = ((LivingEntity) (Object) this);
+            ItemStack umbrella = getItemBySlot(getUmbrellaHand());
+            flyingTicks++;
+            if (!entity.onGround()) {
+                if (!entity.level().isClientSide && flyingTicks % 65 == 0) {
+                    umbrella.hurtAndBreak(1, entity, getUmbrellaHand());
+                }
+            } else {
+                flyingTicks = 0;
             }
         }
     }

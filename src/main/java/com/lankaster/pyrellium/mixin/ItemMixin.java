@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -20,7 +21,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import static net.minecraft.world.level.block.PinkPetalsBlock.FACING;
 import static net.minecraft.world.level.block.PinkPetalsBlock.AMOUNT;
 
 @Mixin(Item.class)
@@ -39,12 +39,12 @@ public class ItemMixin {
                 ItemStack itemStack = context.getItemInHand();
                 BlockPos posBelow = blockPos.below();
                 BlockState blockState = world.getBlockState(posBelow);
-                if (((blockState.isFaceSturdy(world, blockPos, direction) && blockStateUp.isAir()) || (blockState.is(ModBlocks.BONE)) && blockState.getValue(AMOUNT) < 4) && itemStack.is(Items.BONE)) {
+                if (((blockState.isFaceSturdy(world, blockPos, direction) && blockStateUp.isAir() || blockStateUp.is(Blocks.WATER)) || (blockState.is(ModBlocks.BONE)) && blockState.getValue(AMOUNT) < 4) && itemStack.is(Items.BONE)) {
                     if (world instanceof ServerLevel) {
                         if (blockState.is(ModBlocks.BONE)) {
                             world.setBlockAndUpdate(posBelow, blockState.setValue(AMOUNT, Math.min(4, blockState.getValue(AMOUNT) + 1)));
                         } else {
-                            world.setBlockAndUpdate(blockPos, ModBlocks.BONE.get().defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()));
+                            world.setBlockAndUpdate(blockPos, ModBlocks.BONE.get().getStateForPlacement(itemPlacementContext));
                         }
                         world.playSound(null, blockPos, SoundEvents.BONE_BLOCK_PLACE, SoundSource.BLOCKS);
                     }

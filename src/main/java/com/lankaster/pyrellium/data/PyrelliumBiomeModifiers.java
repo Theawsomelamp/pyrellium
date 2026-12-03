@@ -33,7 +33,7 @@ public class PyrelliumBiomeModifiers extends DatapackBuiltinEntriesProvider {
             HolderGetter<Biome> biomes = bootstrap.lookup(Registries.BIOME);
             HolderGetter<PlacedFeature> placedFeatures = bootstrap.lookup(Registries.PLACED_FEATURE);
 
-            if (Config.instance().globalFeatures.thicker_bedrock_ceiling) {
+            if (Config.instance().global_features.thicker_bedrock_ceiling) {
                 bootstrap.register(registerKey("thick_bedrock_ceiling"), new BiomeModifiers.AddFeaturesBiomeModifier(
                         biomes.getOrThrow(Tags.Biomes.IS_NETHER),
                         HolderSet.direct(placedFeatures.getOrThrow(makeKey("thick_bedrock_ceiling"))),
@@ -46,7 +46,7 @@ public class PyrelliumBiomeModifiers extends DatapackBuiltinEntriesProvider {
                 ));
             }
 
-            if (Config.instance().globalFeatures.opal_geodes) {
+            if (Config.instance().global_features.opal_geodes) {
                 bootstrap.register(registerKey("opal_geode"), new BiomeModifiers.AddFeaturesBiomeModifier(
                         biomes.getOrThrow(Tags.Biomes.IS_NETHER),
                         HolderSet.direct(placedFeatures.getOrThrow(makeKey("opal_geode"))),
@@ -54,7 +54,7 @@ public class PyrelliumBiomeModifiers extends DatapackBuiltinEntriesProvider {
                 ));
             }
 
-            if (Config.instance().globalFeatures.basalt_iron_ore) {
+            if (Config.instance().global_features.basalt_iron_ore) {
                 bootstrap.register(registerKey("basalt_iron_ore"), new BiomeModifiers.AddFeaturesBiomeModifier(
                         biomes.getOrThrow(Tags.Biomes.IS_NETHER),
                         HolderSet.direct(placedFeatures.getOrThrow(makeKey("basalt_iron_ore"))),
@@ -62,7 +62,7 @@ public class PyrelliumBiomeModifiers extends DatapackBuiltinEntriesProvider {
                 ));
             }
 
-            if (Config.instance().globalFeatures.lava_lake_additions) {
+            if (Config.instance().global_features.lava_lake_additions) {
                 bootstrap.register(registerKey("cool_lava_lake_soul_sand_valley"), new BiomeModifiers.AddFeaturesBiomeModifier(
                         HolderSet.direct(biomes.getOrThrow(Biomes.SOUL_SAND_VALLEY)),
                         HolderSet.direct(placedFeatures.getOrThrow(makeKey("cool_lava_lake"))),
@@ -75,7 +75,7 @@ public class PyrelliumBiomeModifiers extends DatapackBuiltinEntriesProvider {
                 ));
             }
 
-            if (Config.instance().globalFeatures.soul_sand_valley_bones) {
+            if (Config.instance().global_features.soul_sand_valley_bones) {
                 bootstrap.register(registerKey("bones"), new BiomeModifiers.AddFeaturesBiomeModifier(
                         HolderSet.direct(biomes.getOrThrow(Biomes.SOUL_SAND_VALLEY)),
                         HolderSet.direct(placedFeatures.getOrThrow(makeKey("bones"))),
@@ -83,7 +83,15 @@ public class PyrelliumBiomeModifiers extends DatapackBuiltinEntriesProvider {
                 ));
             }
 
-            if (Config.instance().globalFeatures.nether_forest_fallen_logs) {
+            if (Config.instance().global_features.basalt_deltas_vents) {
+                bootstrap.register(registerKey("basalt_vents"), new BiomeModifiers.AddFeaturesBiomeModifier(
+                        HolderSet.direct(biomes.getOrThrow(Biomes.BASALT_DELTAS)),
+                        HolderSet.direct(placedFeatures.getOrThrow(makeKey("basalt_vents"))),
+                        GenerationStep.Decoration.UNDERGROUND_DECORATION
+                ));
+            }
+
+            if (Config.instance().global_features.nether_forest_fallen_logs) {
                 bootstrap.register(registerKey("crimson_stems"), new BiomeModifiers.AddFeaturesBiomeModifier(
                         HolderSet.direct(biomes.getOrThrow(Biomes.CRIMSON_FOREST)),
                         HolderSet.direct(placedFeatures.getOrThrow(makeKey("crimson_stems"))),
@@ -96,7 +104,7 @@ public class PyrelliumBiomeModifiers extends DatapackBuiltinEntriesProvider {
                 ));
             }
 
-            if (Config.instance().globalFeatures.gilded_blackstone_patches) {
+            if (Config.instance().global_features.gilded_blackstone_patches) {
                 bootstrap.register(registerKey("gilded_patch_blackstone_springs"), new BiomeModifiers.AddFeaturesBiomeModifier(
                         HolderSet.direct(biomes.getOrThrow(ModBiomes.BLACKSTONE_SPRINGS)),
                         HolderSet.direct(placedFeatures.getOrThrow(makeKey("gilded_patch"))),

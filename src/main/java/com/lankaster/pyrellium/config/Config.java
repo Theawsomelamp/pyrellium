@@ -3,12 +3,12 @@ package com.lankaster.pyrellium.config;
 public class Config {
     protected static Config INSTANCE = new Config();
 
-    public String comment = "For help with the config, refer to https://github.com/Theawsomelamp/pyrellium#configuration";
     public Blocks blocks = new Blocks();
     public Items items = new Items();
     public Entities entities = new Entities();
     public Enchants enchants = new Enchants();
-    public GlobalFeatures globalFeatures = new GlobalFeatures();
+    public Misc misc = new Misc();
+    public GlobalFeatures global_features = new GlobalFeatures();
     public Biomes biomes = new Biomes();
     public Compatibility compatibility = new Compatibility();
 
@@ -41,23 +41,39 @@ public class Config {
         public Geodin geodin = new Geodin();
     }
 
-    public record EntityAttributes(float max_health, float armor, float movement_speed, float attack_damage) {
+    public record EntityAttributes(float max_health, float armor, float movement_speed) {
     }
 
     public static class Geodin {
         public int spawn_weight = 80;
-        public EntityAttributes attributes = new EntityAttributes(16.0f, 4.0f, 0.2f, 0.0f);
+        public EntityAttributes attributes = new EntityAttributes(16.0f, 4.0f, 0.2f);
         public int conversion_time = 1200;
     }
 
     public static class Enchants {
         public Rebound rebound = new Rebound();
+        public WindRider wind_rider = new WindRider();
+        public Glide glide = new Glide();
     }
 
     public static class Rebound {
         public int max_level = 3;
         public float added_velocity_per_level = 0.2F;
         public float rebound_range = 6.0F;
+    }
+
+    public static class WindRider {
+        public int max_level = 3;
+        public float added_updraft_velocity_per_level = 0.3F;
+    }
+
+    public static class Glide {
+        public int max_level = 1;
+    }
+
+    public static class Misc {
+        public float updraft_velocity = 1.2F;
+        public boolean elytra_catch_updrafts = true;
     }
 
     public static class GlobalFeatures {
@@ -69,6 +85,7 @@ public class Config {
         public boolean nether_forest_fallen_logs = true;
         public boolean gilded_blackstone_patches = true;
         public boolean soul_sand_valley_bones = true;
+        public boolean basalt_deltas_vents = true;
     }
 
     public static class Biomes {
