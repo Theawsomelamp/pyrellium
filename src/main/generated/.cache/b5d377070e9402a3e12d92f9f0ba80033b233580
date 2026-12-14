@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-01T16:59:58.637127331	Pyrellium/Block Loot Tables
+// 1.20.1	2026-12-14T10:02:56.253363304	Pyrellium/Block Loot Tables
 9a561b69736319d513497c9c0589673353dece80 data/pyrellium/loot_tables/blocks/packed_freezing_ice.json
 0685d038fe215716f8dff51351c28e82f6758297 data/pyrellium/loot_tables/blocks/rough_quartz_block.json
 1e6045dbdf191e27be1641f83b356d403e9ac809 data/pyrellium/loot_tables/blocks/silk_carpet.json
@@ -15,9 +15,9 @@ c3f2b562142dfa5bded6f7e60581b5e0b1650a74 data/pyrellium/loot_tables/blocks/red_w
 163941a8471c64d36e8b9b3311955d3056ab0d65 data/pyrellium/loot_tables/blocks/potted_burning_sapling.json
 2c0c753f5e631efbb10329994c725f2092143e7f data/pyrellium/loot_tables/blocks/medium_opal_bud.json
 aac10815c9777d9c1d30a3d7dc189f23046acd16 data/pyrellium/loot_tables/blocks/ghostly_leaves.json
-be11e34717f0152db04a75bcbf79bf94e222cb40 data/pyrellium/loot_tables/blocks/burning_wood.json
 bfbd52074c6c90be6c40a0343f0f85c449a209af data/pyrellium/loot_tables/blocks/blackstone_rock.json
 197f92afcef958c80cbe31e521d73f711845c319 data/pyrellium/loot_tables/blocks/dead_roots.json
+be11e34717f0152db04a75bcbf79bf94e222cb40 data/pyrellium/loot_tables/blocks/burning_wood.json
 54ef9d851c99b41b42bdaffe732c214934513e08 data/pyrellium/loot_tables/blocks/basalt_vent.json
 bb90021d3a3004729a99c15db1e1d96b4ca4aae7 data/pyrellium/loot_tables/blocks/dead_sprouts.json
 31766a3a454b2412c594412d2b80fc4053b66807 data/pyrellium/loot_tables/blocks/chain_fence.json
@@ -61,8 +61,8 @@ f0bf47a919265f1e20032e25a89b6d4b9dee53ac data/pyrellium/loot_tables/blocks/large
 d0e54798d23931c287fa53d4f5d69aa564a915bf data/pyrellium/loot_tables/blocks/burning_stairs.json
 217db69434aea678986ee6ce20dac5ae4fa2b08b data/pyrellium/loot_tables/blocks/burning_trapdoor.json
 62576902ae4cd918c23bc93578bd79c068db26ca data/pyrellium/loot_tables/blocks/freezing_ice.json
-68838522e001035db280c58a7cf9fa173367755b data/pyrellium/loot_tables/blocks/burning_leaves.json
 1d4929d7d6176f60e5ea991a577527ed251ef375 data/pyrellium/loot_tables/blocks/sleeping_amethyst_geodin.json
+68838522e001035db280c58a7cf9fa173367755b data/pyrellium/loot_tables/blocks/burning_leaves.json
 505caf7fa81ec89ee6c5327a85e53c7dc99645c5 data/pyrellium/loot_tables/blocks/shaderoot_fence.json
 0f1d7d6f71f5ecc88482b20bc8e95b46f2866c4a data/pyrellium/loot_tables/blocks/shaderoot_trapdoor.json
 b99f83709663f4cdb16aa51a5de27daf4be03e81 data/pyrellium/loot_tables/blocks/shaderoot_slab.json
@@ -75,8 +75,8 @@ f459f3fc5ccc160f35ed98f76d237afeee3fe29e data/pyrellium/loot_tables/blocks/large
 c78d36829c1b42776a7b8ebf5156cce0f984c958 data/pyrellium/loot_tables/blocks/burning_vines.json
 1d4929d7d6176f60e5ea991a577527ed251ef375 data/pyrellium/loot_tables/blocks/sleeping_opal_geodin.json
 abe170c56d003a4cd3f72f919e6b1d8b5b5c3dc3 data/pyrellium/loot_tables/blocks/shaderoot_planks.json
-1d217fac8dd97a0b89e09d03107151648d75688e data/pyrellium/loot_tables/blocks/shaderoot_stairs.json
 03c842ddc8c2bac48d0d0cfb1fa47e5f7c6400e2 data/pyrellium/loot_tables/blocks/flowering_ghostly_leaves.json
+1d217fac8dd97a0b89e09d03107151648d75688e data/pyrellium/loot_tables/blocks/shaderoot_stairs.json
 989442028eda391b30e00aa231131f040b94aa45 data/pyrellium/loot_tables/blocks/burning_fence.json
 1d4929d7d6176f60e5ea991a577527ed251ef375 data/pyrellium/loot_tables/blocks/spores.json
 f7755a7eaaee060defba18ab76c3ae5bbb557ba4 data/pyrellium/loot_tables/blocks/stripped_burning_log.json

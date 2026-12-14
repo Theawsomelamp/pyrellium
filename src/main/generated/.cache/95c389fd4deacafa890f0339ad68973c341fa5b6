@@ -1,5 +1,6 @@
-// 1.20.1	2026-12-01T16:59:58.636843875	Pyrellium/Tags for minecraft:item
+// 1.20.1	2026-12-14T10:02:56.253110238	Pyrellium/Tags for minecraft:item
 22cbc997cab913d45aebbaea81ba6527ec6ab1f1 data/minecraft/tags/items/boats.json
+32ba25af0c70b44e246c170f25b8a7eff98fc9e5 data/pyrellium/tags/items/gliders.json
 fa8f366f109588c44be85fb557e8215debe3c2a4 data/c/tags/items/gems.json
 090a23965bd56453320ce1dfe56d7a60d57ff2b6 data/pyrellium/tags/items/shaderoot_logs.json
 f9069a4700e14d6a9065bcb282138427b8519701 data/minecraft/tags/items/soul_fire_base_blocks.json
@@ -17,3 +18,4 @@ d55e08abfe4554e03216fb44ec1bcd8cc37fc372 data/pyrellium/tags/items/crystals.json
 82fcf10078bf7aaf374bdc6fb64840aa7415912b data/pyrellium/tags/items/burning_logs.json
 e740b8e9c3c63572fc13b3cf73d9f4f193ed6673 data/minecraft/tags/items/wooden_slabs.json
 5718c0ddfce11752aa33787e695b5135a175e474 data/minecraft/tags/items/hanging_signs.json
+73901436083f1bcbf21a4de840b0afdbd9048f0e data/pyrellium/tags/items/updraft_catchers.json
