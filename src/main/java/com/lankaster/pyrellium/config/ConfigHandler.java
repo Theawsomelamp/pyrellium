@@ -118,6 +118,7 @@ public class ConfigHandler {
         ENTRIES.add(new Pair<>("added_velocity_per_level", "// The amount of velocity each level of the enchantment adds to the redirected entity"));
         ENTRIES.add(new Pair<>("rebound_range", "// The range in blocks that you can redirect entities from\n// Due to fast movement and still needing to hit the hitbox,\n// this number can feel a lot lower than it actually is."));
         ENTRIES.add(new Pair<>("added_updraft_velocity_per_level", "// The amount of upwards velocity each level of the enchantment adds to the base updraft velocity\n// Base value can be set with 'updraft_velocity'"));
+        ENTRIES.add(new Pair<>("added_durability_damage_per_level", "// The amount durability damage a single level adds when catching an updraft\n// Unenchanted durability damage is 1"));
 
         ENTRIES.add(new Pair<>("misc", "// Configuration options for aspects that didn't really fit any other category"));
         ENTRIES.add(new Pair<>("updraft_velocity", "// The base amount of upwards velocity gained by catching an updraft\n// The wind rider enchant adds onto this"));
