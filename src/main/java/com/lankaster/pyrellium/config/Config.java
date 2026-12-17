@@ -65,6 +65,7 @@ public class Config {
     public static class WindRider {
         public int max_level = 3;
         public float added_updraft_velocity_per_level = 0.3F;
+        public int added_durability_damage_per_level = 1;
     }
 
     public static class Glide {

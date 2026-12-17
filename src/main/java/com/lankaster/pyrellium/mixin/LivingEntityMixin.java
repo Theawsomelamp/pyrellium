@@ -7,6 +7,7 @@ import com.lankaster.pyrellium.config.Config;
 import com.lankaster.pyrellium.enchant.ModEnchants;
 import com.lankaster.pyrellium.item.ModItems;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.entity.Entity;
@@ -47,16 +48,23 @@ public abstract class LivingEntityMixin {
     @Shadow public abstract ItemStack getItemBySlot(EquipmentSlot slot);
 
     @Unique
-    int flyingTicks = 0;
+    int pyrellium$flyingTicks = 0;
 
     @Unique
-    private boolean isHoldingUmbrella() {
-        return (getItemBySlot(EquipmentSlot.MAINHAND).is(ModItems.SILK_UMBRELLA) || getItemBySlot(EquipmentSlot.OFFHAND).is(ModItems.SILK_UMBRELLA));
+    private boolean pyrellium$isHoldingUpdraftItem() {
+        return (getItemBySlot(EquipmentSlot.MAINHAND).is(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(Pyrellium.MOD_ID, "updraft_catchers")))
+                || getItemBySlot(EquipmentSlot.OFFHAND).is(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(Pyrellium.MOD_ID, "updraft_catchers"))));
     }
 
     @Unique
-    private EquipmentSlot getUmbrellaHand() {
-        if (getItemBySlot(EquipmentSlot.MAINHAND).is(ModItems.SILK_UMBRELLA)) {
+    private boolean pyrellium$isHoldingGliderItem() {
+        return (getItemBySlot(EquipmentSlot.MAINHAND).is(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(Pyrellium.MOD_ID, "gliders")))
+                || getItemBySlot(EquipmentSlot.OFFHAND).is(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(Pyrellium.MOD_ID, "gliders"))));
+    }
+
+    @Unique
+    private EquipmentSlot pyrellium$getUpdraftItemHand() {
+        if (getItemBySlot(EquipmentSlot.MAINHAND).is(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(Pyrellium.MOD_ID, "updraft_catchers")))) {
             return EquipmentSlot.MAINHAND;
         }
         return EquipmentSlot.OFFHAND;
@@ -116,7 +124,7 @@ public abstract class LivingEntityMixin {
             return d;
         }
 
-        if(isHoldingUmbrella() || (entity.isFallFlying() && Config.instance().misc.elytra_catch_updrafts)) {
+        if(pyrellium$isHoldingUpdraftItem() || (entity.isFallFlying() && Config.instance().misc.elytra_catch_updrafts)) {
             for(int i = -1; i < 5; ++i) {
                 BlockState state = entity.getCommandSenderWorld().getBlockState(entity.blockPosition().below(i + 1));
                 double velocity = -Config.instance().misc.updraft_velocity;
@@ -129,10 +137,21 @@ public abstract class LivingEntityMixin {
                     entity.getCommandSenderWorld().playSound(null, entity.blockPosition(), SoundEvents.LAVA_EXTINGUISH, SoundSource.PLAYERS, 0.4F, 2.0F);
                     Holder<Enchantment> entry = entity.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(ModEnchants.WIND_RIDER);
 
+                    int damage = 1;
                     if (EnchantmentHelper.getEnchantmentLevel(entry, entity) >= 1) {
                         int level = (EnchantmentHelper.getEnchantmentLevel(entry, entity));
                         float velocityPerLevel = Config.instance().enchants.wind_rider.added_updraft_velocity_per_level;
                         velocity -= (level * velocityPerLevel);
+                        damage += (Config.instance().enchants.wind_rider.added_durability_damage_per_level * level);
+                    }
+
+                    if(pyrellium$isHoldingUpdraftItem()) {
+                        ItemStack umbrella = getItemBySlot(pyrellium$getUpdraftItemHand());
+                        if (umbrella.isDamageableItem()) {
+                            umbrella.hurtAndBreak(damage, entity, pyrellium$getUpdraftItemHand());
+                        }
+                    } else if (entity.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA)) {
+                        entity.getItemBySlot(EquipmentSlot.CHEST).hurtAndBreak(damage, entity, EquipmentSlot.CHEST);
                     }
 
                     return entity.isFallFlying() ? velocity * 2 : velocity;
@@ -141,7 +160,7 @@ public abstract class LivingEntityMixin {
                 }
             }
 
-            if (isHoldingUmbrella()) {
+            if (pyrellium$isHoldingGliderItem()) {
                 entity.checkSlowFallDistance();
                 Holder<Enchantment> entry = entity.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(ModEnchants.GLIDE);
                 boolean hasGlide = EnchantmentHelper.getEnchantmentLevel(entry, entity) >= 1;
@@ -153,16 +172,18 @@ public abstract class LivingEntityMixin {
 
     @Inject(method = "aiStep", at = @At("TAIL"))
     public void tickSilkUmbrella(CallbackInfo ci) {
-        if (isHoldingUmbrella()) {
+        if (pyrellium$isHoldingGliderItem()) {
+            ItemStack umbrella = getItemBySlot(pyrellium$getUpdraftItemHand());
+            if (!umbrella.isDamageableItem()) return;
+
             LivingEntity entity = ((LivingEntity) (Object) this);
-            ItemStack umbrella = getItemBySlot(getUmbrellaHand());
-            flyingTicks++;
+            pyrellium$flyingTicks++;
             if (!entity.onGround()) {
-                if (!entity.level().isClientSide && flyingTicks % 65 == 0) {
-                    umbrella.hurtAndBreak(1, entity, getUmbrellaHand());
+                if (!entity.level().isClientSide && pyrellium$flyingTicks % 65 == 0) {
+                    umbrella.hurtAndBreak(1, entity, pyrellium$getUpdraftItemHand());
                 }
             } else {
-                flyingTicks = 0;
+                pyrellium$flyingTicks = 0;
             }
         }
     }
