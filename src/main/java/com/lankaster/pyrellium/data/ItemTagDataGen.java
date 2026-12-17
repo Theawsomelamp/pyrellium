@@ -100,6 +100,13 @@ public class ItemTagDataGen extends FabricTagProvider.ItemTagProvider{
                 ModItems.SILK_UMBRELLA
         );
 
+        getOrCreateTagBuilder(Identifier.of(Pyrellium.MOD_ID, "gliders")).add(
+                ModItems.SILK_UMBRELLA
+        );
+
+        getOrCreateTagBuilder(Identifier.of(Pyrellium.MOD_ID, "updraft_catchers"))
+                .forceAddTag(tag(Identifier.of(Pyrellium.MOD_ID, "gliders")));
+
         getOrCreateTagBuilder(Identifier.of(Pyrellium.MOD_ID, "hats")).add(
                 ModItems.OPAL_TIARA,
                 ModItems.MUSHROOM_CAP
