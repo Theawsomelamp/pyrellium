@@ -22,6 +22,10 @@ public class ConfigHandler {
         return gson.toJson(biomes);
     }
 
+    public static JsonObject getConfigAsJson() {
+        return gson.fromJson(gson.toJson(Config.instance()), JsonElement.class).getAsJsonObject();
+    }
+
     public static void load(Path path) {
         File config = new File(path.toString());
         if (!Files.isRegularFile(path)) {

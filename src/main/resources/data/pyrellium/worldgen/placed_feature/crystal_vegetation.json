@@ -16,6 +16,10 @@
   },
   "placement": [
     {
+      "type": "pyrellium:config_filter",
+      "config_option": "biomes.crystal_forest.generate_floor_crystals"
+    },
+    {
       "type": "minecraft:count_on_every_layer",
       "count": 4
     },

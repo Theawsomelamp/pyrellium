@@ -45,7 +45,6 @@ public class Config {
     }
 
     public static class Geodin {
-        public int spawn_weight = 80;
         public EntityAttributes attributes = new EntityAttributes(16.0f, 4.0f, 0.2f);
         public int conversion_time = 1200;
     }
@@ -118,6 +117,7 @@ public class Config {
 
     public static class FrostburnValley {
         public boolean enable_biome = true;
+        public boolean generate_soul_fire = true;
     }
 
     public static class GhostlyWoods {

@@ -2,6 +2,10 @@
   "feature": "pyrellium:bedrock_gradient",
   "placement": [
     {
+      "type": "pyrellium:config_filter",
+      "config_option": "global_features.thicker_bedrock_ceiling"
+    },
+    {
       "type": "minecraft:count_on_every_layer",
       "count": 10
     },

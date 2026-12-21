@@ -2,6 +2,10 @@
   "feature": "pyrellium:wall_mushrooms",
   "placement": [
     {
+      "type": "pyrellium:config_filter",
+      "config_option": "biomes.mushroom_wastes.generate_wall_mushrooms"
+    },
+    {
       "type": "minecraft:count",
       "count": 128
     },

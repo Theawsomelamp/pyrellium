@@ -2,6 +2,10 @@
   "feature": "pyrellium:spores",
   "placement": [
     {
+      "type": "pyrellium:config_filter",
+      "config_option": "biomes.mushroom_wastes.generate_spores"
+    },
+    {
       "type": "minecraft:count",
       "count": 4
     },

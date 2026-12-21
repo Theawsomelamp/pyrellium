@@ -75,6 +75,10 @@
   },
   "placement": [
     {
+      "type": "pyrellium:config_filter",
+      "config_option": "global_features.nether_forest_fallen_logs"
+    },
+    {
       "type": "minecraft:count_on_every_layer",
       "count": 1
     },

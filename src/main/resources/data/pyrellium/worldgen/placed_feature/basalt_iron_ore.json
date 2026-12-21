@@ -2,6 +2,10 @@
   "feature": "pyrellium:basalt_iron_ore",
   "placement": [
     {
+      "type": "pyrellium:config_filter",
+      "config_option": "global_features.basalt_iron_ore"
+    },
+    {
       "type": "minecraft:count",
       "count": 12
     },

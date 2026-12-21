@@ -2,6 +2,10 @@
   "feature": "pyrellium:opal_geode",
   "placement": [
     {
+      "type": "pyrellium:config_filter",
+      "config_option": "global_features.opal_geodes"
+    },
+    {
       "type": "minecraft:rarity_filter",
       "chance": 24
     },

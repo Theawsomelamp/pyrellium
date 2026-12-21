@@ -2,6 +2,10 @@
   "feature": "pyrellium:quartz_spike",
   "placement": [
     {
+      "type": "pyrellium:config_filter",
+      "config_option": "biomes.quartz_caverns.generate_quartz_spikes"
+    },
+    {
       "type": "minecraft:count_on_every_layer",
       "count": 3
     },

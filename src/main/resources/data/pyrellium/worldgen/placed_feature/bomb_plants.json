@@ -2,6 +2,10 @@
   "feature": "pyrellium:bomb_plants",
   "placement": [
     {
+      "type": "pyrellium:config_filter",
+      "config_option": "biomes.monolith_plains.generate_bomb_flowers"
+    },
+    {
       "type": "minecraft:count_on_every_layer",
       "count": 1
     },

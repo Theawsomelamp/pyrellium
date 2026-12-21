@@ -16,6 +16,10 @@
   },
   "placement": [
     {
+      "type": "pyrellium:config_filter",
+      "config_option": "global_features.lava_lake_additions"
+    },
+    {
       "type": "minecraft:count_on_every_layer",
       "count": 6
     },

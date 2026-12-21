@@ -2,6 +2,10 @@
   "feature": "pyrellium:cobwebs",
   "placement": [
     {
+      "type": "pyrellium:config_filter",
+      "config_option": "biomes.infested_valley.generate_floor_decorations"
+    },
+    {
       "type": "minecraft:count_on_every_layer",
       "count": 12
     },

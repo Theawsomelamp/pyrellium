@@ -2,6 +2,10 @@
   "feature": "pyrellium:frostburn_soul_fire_patch",
   "placement": [
     {
+      "type": "pyrellium:config_filter",
+      "config_option": "biomes.frostburn_valley.generate_soul_fire"
+    },
+    {
       "type": "minecraft:count",
       "count": {
         "type": "minecraft:uniform",
