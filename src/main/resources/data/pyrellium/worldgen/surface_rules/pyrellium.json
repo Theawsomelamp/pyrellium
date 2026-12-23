@@ -257,53 +257,107 @@
                 ]
               },
               "then_run": {
-                "type": "minecraft:condition",
-                "if_true": {
-                  "type": "minecraft:not",
-                  "invert": {
-                    "type": "minecraft:noise_threshold",
-                    "noise": "minecraft:netherrack",
-                    "min_threshold": 0.54,
-                    "max_threshold": 1.7976931348623157e+308
-                  }
-                },
-                "then_run": {
-                  "type": "minecraft:condition",
-                  "if_true": {
-                    "type": "minecraft:y_above",
-                    "anchor": {
-                      "absolute": 31
+                "type": "minecraft:sequence",
+                "sequence": [
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "max_threshold": 1.7976931348623157e+308,
+                      "min_threshold": -0.012,
+                      "noise": "minecraft:soul_sand_layer"
                     },
-                    "surface_depth_multiplier": 0,
-                    "add_stone_depth": false
-                  },
-                  "then_run": {
-                    "type": "minecraft:sequence",
-                    "sequence": [
-                      {
-                        "type": "minecraft:condition",
-                        "if_true": {
-                          "type": "minecraft:noise_threshold",
-                          "noise": "minecraft:nether_wart",
-                          "min_threshold": 1.17,
-                          "max_threshold": 1.7976931348623157e+308
-                        },
-                        "then_run": {
-                          "type": "minecraft:block",
-                          "result_state": {
-                            "Name": "minecraft:nether_wart_block"
-                          }
+                    "then_run": {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:not",
+                        "invert": {
+                          "type": "minecraft:hole"
                         }
                       },
-                      {
-                        "type": "minecraft:block",
-                        "result_state": {
-                          "Name": "minecraft:crimson_nylium"
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:y_above",
+                          "add_stone_depth": true,
+                          "anchor": {
+                            "absolute": 30
+                          },
+                          "surface_depth_multiplier": 0
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:not",
+                            "invert": {
+                              "type": "minecraft:y_above",
+                              "add_stone_depth": true,
+                              "anchor": {
+                                "absolute": 35
+                              },
+                              "surface_depth_multiplier": 0
+                            }
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": {
+                              "Name": "minecraft:blackstone"
+                            }
+                          }
                         }
                       }
-                    ]
+                    }
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:not",
+                      "invert": {
+                        "type": "minecraft:noise_threshold",
+                        "noise": "minecraft:netherrack",
+                        "min_threshold": 0.54,
+                        "max_threshold": 1.7976931348623157e+308
+                      }
+                    },
+                    "then_run": {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "anchor": {
+                          "absolute": 31
+                        },
+                        "surface_depth_multiplier": 0,
+                        "add_stone_depth": false
+                      },
+                      "then_run": {
+                        "type": "minecraft:sequence",
+                        "sequence": [
+                          {
+                            "type": "minecraft:condition",
+                            "if_true": {
+                              "type": "minecraft:noise_threshold",
+                              "noise": "minecraft:nether_wart",
+                              "min_threshold": 1.17,
+                              "max_threshold": 1.7976931348623157e+308
+                            },
+                            "then_run": {
+                              "type": "minecraft:block",
+                              "result_state": {
+                                "Name": "minecraft:nether_wart_block"
+                              }
+                            }
+                          },
+                          {
+                            "type": "minecraft:block",
+                            "result_state": {
+                              "Name": "minecraft:crimson_nylium"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
-                }
+                ]
               }
             }
           ]
@@ -412,7 +466,7 @@
                     "if_true": {
                       "type": "minecraft:noise_threshold",
                       "noise": "minecraft:patch",
-                      "min_threshold": -0.012,
+                      "min_threshold": 0.012,
                       "max_threshold": 1.7976931348623157e+308
                     },
                     "then_run": {
@@ -426,23 +480,9 @@
                         "add_stone_depth": true
                       },
                       "then_run": {
-                        "type": "minecraft:condition",
-                        "if_true": {
-                          "type": "minecraft:not",
-                          "invert": {
-                            "type": "minecraft:y_above",
-                            "anchor": {
-                              "absolute": 35
-                            },
-                            "surface_depth_multiplier": 0,
-                            "add_stone_depth": true
-                          }
-                        },
-                        "then_run": {
-                          "type": "minecraft:block",
-                          "result_state": {
-                            "Name": "minecraft:gravel"
-                          }
+                        "type": "minecraft:block",
+                        "result_state": {
+                          "Name": "minecraft:soul_soil"
                         }
                       }
                     }
@@ -562,7 +602,7 @@
                         "then_run": {
                           "type": "minecraft:block",
                           "result_state": {
-                            "Name": "minecraft:gravel"
+                            "Name": "minecraft:blackstone"
                           }
                         }
                       }
@@ -666,41 +706,95 @@
                   }
                 },
                 "then_run": {
-                  "type": "minecraft:condition",
-                  "if_true": {
-                    "type": "minecraft:y_above",
-                    "anchor": {
-                      "absolute": 31
-                    },
-                    "surface_depth_multiplier": 0,
-                    "add_stone_depth": false
-                  },
-                  "then_run": {
-                    "type": "minecraft:sequence",
-                    "sequence": [
-                      {
+                  "type": "minecraft:sequence",
+                  "sequence": [
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:noise_threshold",
+                        "max_threshold": 1.7976931348623157e+308,
+                        "min_threshold": -0.012,
+                        "noise": "minecraft:soul_sand_layer"
+                      },
+                      "then_run": {
                         "type": "minecraft:condition",
                         "if_true": {
-                          "type": "minecraft:noise_threshold",
-                          "noise": "minecraft:nether_wart",
-                          "min_threshold": 1.17,
-                          "max_threshold": 1.7976931348623157e+308
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:hole"
+                          }
                         },
                         "then_run": {
-                          "type": "minecraft:block",
-                          "result_state": {
-                            "Name": "minecraft:warped_wart_block"
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": true,
+                            "anchor": {
+                              "absolute": 30
+                            },
+                            "surface_depth_multiplier": 0
+                          },
+                          "then_run": {
+                            "type": "minecraft:condition",
+                            "if_true": {
+                              "type": "minecraft:not",
+                              "invert": {
+                                "type": "minecraft:y_above",
+                                "add_stone_depth": true,
+                                "anchor": {
+                                  "absolute": 35
+                                },
+                                "surface_depth_multiplier": 0
+                              }
+                            },
+                            "then_run": {
+                              "type": "minecraft:block",
+                              "result_state": {
+                                "Name": "minecraft:blackstone"
+                              }
+                            }
                           }
                         }
-                      },
-                      {
-                        "type": "minecraft:block",
-                        "result_state": {
-                          "Name": "minecraft:warped_nylium"
-                        }
                       }
-                    ]
-                  }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "anchor": {
+                          "absolute": 31
+                        },
+                        "surface_depth_multiplier": 0,
+                        "add_stone_depth": false
+                      },
+                      "then_run": {
+                        "type": "minecraft:sequence",
+                        "sequence": [
+                          {
+                            "type": "minecraft:condition",
+                            "if_true": {
+                              "type": "minecraft:noise_threshold",
+                              "noise": "minecraft:nether_wart",
+                              "min_threshold": 1.17,
+                              "max_threshold": 1.7976931348623157e+308
+                            },
+                            "then_run": {
+                              "type": "minecraft:block",
+                              "result_state": {
+                                "Name": "minecraft:warped_wart_block"
+                              }
+                            }
+                          },
+                          {
+                            "type": "minecraft:block",
+                            "result_state": {
+                              "Name": "minecraft:warped_nylium"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -748,73 +842,127 @@
               ]
             },
             "then_run": {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:not",
-                "invert": {
-                  "type": "minecraft:noise_threshold",
-                  "noise": "minecraft:netherrack",
-                  "min_threshold": 0.54,
-                  "max_threshold": 1.7976931348623157e+308
-                }
-              },
-              "then_run": {
-                "type": "minecraft:sequence",
-                "sequence": [
-                  {
-                    "type": "minecraft:condition",
-                    "if_true": {
-                      "type": "minecraft:stone_depth",
-                      "offset": 0,
-                      "surface_type": "floor",
-                      "add_surface_depth": true,
-                      "secondary_depth_range": 0
-                    },
-                    "then_run": {
-                      "type": "minecraft:condition",
-                      "if_true": {
-                        "type": "minecraft:noise_threshold",
-                        "noise": "minecraft:nether_state_selector",
-                        "min_threshold": -0.075,
-                        "max_threshold": 0.075
-                      },
-                      "then_run": {
-                        "type": "minecraft:block",
-                        "result_state": {
-                          "Name": "minecraft:blackstone"
-                        }
-                      }
-                    }
+              "type": "minecraft:sequence",
+              "sequence": [
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:noise_threshold",
+                    "max_threshold": 1.7976931348623157e+308,
+                    "min_threshold": -0.012,
+                    "noise": "minecraft:soul_sand_layer"
                   },
-                  {
+                  "then_run": {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 31
-                      },
-                      "surface_depth_multiplier": 0,
-                      "add_stone_depth": false
+                      "type": "minecraft:not",
+                      "invert": {
+                        "type": "minecraft:hole"
+                      }
                     },
                     "then_run": {
                       "type": "minecraft:condition",
                       "if_true": {
-                        "type": "minecraft:stone_depth",
-                        "offset": 0,
-                        "surface_type": "floor",
-                        "add_surface_depth": false,
-                        "secondary_depth_range": 0
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": true,
+                        "anchor": {
+                          "absolute": 30
+                        },
+                        "surface_depth_multiplier": 0
                       },
                       "then_run": {
-                        "type": "minecraft:block",
-                        "result_state": {
-                          "Name": "pyrellium:burning_nylium"
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": true,
+                            "anchor": {
+                              "absolute": 35
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:block",
+                          "result_state": {
+                            "Name": "minecraft:blackstone"
+                          }
                         }
                       }
                     }
                   }
-                ]
-              }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "minecraft:netherrack",
+                      "min_threshold": 0.54,
+                      "max_threshold": 1.7976931348623157e+308
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:sequence",
+                    "sequence": [
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:stone_depth",
+                          "offset": 0,
+                          "surface_type": "floor",
+                          "add_surface_depth": true,
+                          "secondary_depth_range": 0
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:nether_state_selector",
+                            "min_threshold": -0.075,
+                            "max_threshold": 0.075
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": {
+                              "Name": "minecraft:blackstone"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:y_above",
+                          "anchor": {
+                            "absolute": 31
+                          },
+                          "surface_depth_multiplier": 0,
+                          "add_stone_depth": false
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:stone_depth",
+                            "offset": 0,
+                            "surface_type": "floor",
+                            "add_surface_depth": false,
+                            "secondary_depth_range": 0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": {
+                              "Name": "pyrellium:burning_nylium"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
             }
           }
         ]
@@ -867,37 +1015,46 @@
                     "type": "minecraft:condition",
                     "if_true": {
                       "type": "minecraft:noise_threshold",
-                      "noise": "minecraft:patch",
+                      "max_threshold": 1.7976931348623157e+308,
                       "min_threshold": -0.012,
-                      "max_threshold": 1.7976931348623157e+308
+                      "noise": "minecraft:soul_sand_layer"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
                       "if_true": {
-                        "type": "minecraft:y_above",
-                        "anchor": {
-                          "absolute": 30
-                        },
-                        "surface_depth_multiplier": 0,
-                        "add_stone_depth": true
+                        "type": "minecraft:not",
+                        "invert": {
+                          "type": "minecraft:hole"
+                        }
                       },
                       "then_run": {
                         "type": "minecraft:condition",
                         "if_true": {
-                          "type": "minecraft:not",
-                          "invert": {
-                            "type": "minecraft:y_above",
-                            "anchor": {
-                              "absolute": 35
-                            },
-                            "surface_depth_multiplier": 0,
-                            "add_stone_depth": true
-                          }
+                          "type": "minecraft:y_above",
+                          "add_stone_depth": true,
+                          "anchor": {
+                            "absolute": 30
+                          },
+                          "surface_depth_multiplier": 0
                         },
                         "then_run": {
-                          "type": "minecraft:block",
-                          "result_state": {
-                            "Name": "minecraft:gravel"
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:not",
+                            "invert": {
+                              "type": "minecraft:y_above",
+                              "add_stone_depth": true,
+                              "anchor": {
+                                "absolute": 35
+                              },
+                              "surface_depth_multiplier": 0
+                            }
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": {
+                              "Name": "minecraft:basalt"
+                            }
                           }
                         }
                       }
@@ -965,53 +1122,87 @@
                 ]
               },
               "then_run": {
-                "type": "minecraft:condition",
-                "if_true": {
-                  "type": "minecraft:not",
-                  "invert": {
-                    "type": "minecraft:noise_threshold",
-                    "noise": "minecraft:netherrack",
-                    "min_threshold": 0.54,
-                    "max_threshold": 1.7976931348623157e+308
-                  }
-                },
-                "then_run": {
-                  "type": "minecraft:condition",
-                  "if_true": {
-                    "type": "minecraft:y_above",
-                    "anchor": {
-                      "absolute": 31
+                "type": "minecraft:sequence",
+                "sequence": [
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "max_threshold": 1.7976931348623157e+308,
+                      "min_threshold": -0.012,
+                      "noise": "minecraft:soul_sand_layer"
                     },
-                    "surface_depth_multiplier": 0,
-                    "add_stone_depth": false
-                  },
-                  "then_run": {
-                    "type": "minecraft:sequence",
-                    "sequence": [
-                      {
-                        "type": "minecraft:condition",
-                        "if_true": {
-                          "type": "minecraft:noise_threshold",
-                          "noise": "minecraft:nether_wart",
-                          "min_threshold": 1.17,
-                          "max_threshold": 1.7976931348623157e+308
-                        },
-                        "then_run": {
-                          "type": "minecraft:block",
-                          "result_state": {
-                            "Name": "minecraft:warped_wart_block"
-                          }
+                    "then_run": {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:not",
+                        "invert": {
+                          "type": "minecraft:hole"
                         }
                       },
-                      {
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:y_above",
+                          "add_stone_depth": true,
+                          "anchor": {
+                            "absolute": 30
+                          },
+                          "surface_depth_multiplier": 0
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:not",
+                            "invert": {
+                              "type": "minecraft:y_above",
+                              "add_stone_depth": true,
+                              "anchor": {
+                                "absolute": 35
+                              },
+                              "surface_depth_multiplier": 0
+                            }
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": {
+                              "Name": "minecraft:soul_sand"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:not",
+                      "invert": {
+                        "type": "minecraft:noise_threshold",
+                        "noise": "minecraft:netherrack",
+                        "min_threshold": 0.54,
+                        "max_threshold": 1.7976931348623157e+308
+                      }
+                    },
+                    "then_run": {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "anchor": {
+                          "absolute": 31
+                        },
+                        "surface_depth_multiplier": 0,
+                        "add_stone_depth": false
+                      },
+                      "then_run": {
                         "type": "minecraft:block",
                         "result_state": {
                           "Name": "pyrellium:netherrack_mycelium"
                         }
                       }
-                    ]
+                    }
                   }
-                }
+                ]
               }
             }
           ]

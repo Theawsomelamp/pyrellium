@@ -4,9 +4,16 @@
     "config": {
       "features": [
         {
-          "chance": 0.5,
+          "chance": 0.6,
           "feature": {
             "feature": "pyrellium:nether_big_mushroom_brown",
+            "placement": []
+          }
+        },
+        {
+          "chance": 0.15,
+          "feature": {
+            "feature": "pyrellium:nether_big_mushroom_red_alt",
             "placement": []
           }
         }
@@ -20,7 +27,7 @@
   "placement": [
     {
       "type": "minecraft:count_on_every_layer",
-      "count": 4
+      "count": 3
     },
     {
       "type": "minecraft:block_predicate_filter",

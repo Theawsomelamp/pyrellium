@@ -58,8 +58,7 @@ public class ModWorldGeneration {
         }
 
         if (Config.instance().global_features.gilded_blackstone_patches) {
-            BiomeModifications.addFeature(BiomeSelectors.includeByKey(ModBiomes.BLACKSTONE_SPRINGS), GenerationStep.Feature.UNDERGROUND_DECORATION, RegistryKey.of(RegistryKeys.PLACED_FEATURE, Identifier.of(Pyrellium.MOD_ID, "gilded_patch")));
-            BiomeModifications.addFeature(BiomeSelectors.includeByKey(ModBiomes.BURNING_GROVE), GenerationStep.Feature.UNDERGROUND_DECORATION, RegistryKey.of(RegistryKeys.PLACED_FEATURE, Identifier.of(Pyrellium.MOD_ID, "gilded_patch")));
+            BiomeModifications.addFeature(BiomeSelectors.foundInTheNether(), GenerationStep.Feature.UNDERGROUND_DECORATION, RegistryKey.of(RegistryKeys.PLACED_FEATURE, Identifier.of(Pyrellium.MOD_ID, "gilded_patch")));
         }
 
         if (Config.instance().biomes.blackstone_springs.generate_blackstone_rocks)
@@ -92,6 +91,7 @@ public class ModWorldGeneration {
             BiomeModifications.addFeature(BiomeSelectors.includeByKey(ModBiomes.GHOSTLY_WOODS), GenerationStep.Feature.VEGETAL_DECORATION, RegistryKey.of(RegistryKeys.PLACED_FEATURE, Identifier.of(Pyrellium.MOD_ID, "headstones")));
 
         BiomeModifications.addFeature(BiomeSelectors.includeByKey(BiomeKeys.NETHER_WASTES), GenerationStep.Feature.UNDERGROUND_DECORATION, RegistryKey.of(RegistryKeys.PLACED_FEATURE, Identifier.of(Pyrellium.MOD_ID, "quartz_crystals_rare")));
+        BiomeModifications.addFeature(BiomeSelectors.foundInTheNether(), GenerationStep.Feature.VEGETAL_DECORATION, RegistryKey.of(RegistryKeys.PLACED_FEATURE, Identifier.of(Pyrellium.MOD_ID, "nether_wart_patch")));
 
         if (Config.instance().entities.geodin.spawn_weight > 0) {
             BiomeModifications.addSpawn(BiomeSelectors.includeByKey(ModBiomes.CRYSTAL_FOREST), SpawnGroup.CREATURE, ModEntities.GEODIN, Config.instance().entities.geodin.spawn_weight, 2, 4);
@@ -104,6 +104,7 @@ public class ModWorldGeneration {
         BurningTrunkPlacer.registerBurningTrunkPlacer();
         WillowFoliagePlacer.registerWillowFoliagePlacer();
         WeepingFoliagePlacer.registerWeepingFoliagePlacer();
+        HollowFoliagePlacer.registerHollowFoliagePlacer();
         HangingTreeDecorator.registerHangingTreeDecorator();
         AlterSurfaceTreeDecorator.registerAlterSurfaceTreeDecorator();
     }
