@@ -466,7 +466,7 @@
                     "if_true": {
                       "type": "minecraft:noise_threshold",
                       "noise": "minecraft:patch",
-                      "min_threshold": 0.012,
+                      "min_threshold": 0.054,
                       "max_threshold": 1.7976931348623157e+308
                     },
                     "then_run": {
