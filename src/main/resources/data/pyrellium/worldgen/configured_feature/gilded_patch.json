@@ -21,7 +21,20 @@
           ]
         }
       },
-      "placement": []
+      "placement": [
+        {
+          "type": "minecraft:height_range",
+          "height": {
+            "type": "minecraft:uniform",
+            "min_inclusive": {
+              "above_bottom": 31
+            },
+            "max_inclusive": {
+              "below_top": 2
+            }
+          }
+        }
+      ]
     }
   }
 }
