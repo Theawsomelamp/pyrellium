@@ -3,7 +3,7 @@
   "config": {
     "tries": 128,
     "xz_spread": 6,
-    "y_spread": 14,
+    "y_spread": 7,
     "feature": {
       "feature": {
         "type": "pyrellium:wall_growth_block",
