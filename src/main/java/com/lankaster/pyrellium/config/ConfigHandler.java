@@ -135,7 +135,7 @@ public class ConfigHandler {
         ENTRIES.add(new Pair<>("basalt_iron_ore", "// Whether to generate patches of basalt iron ore in basalt all across the nether"));
         ENTRIES.add(new Pair<>("lava_lake_additions", "// Whether to add magma blocks and blackstone rocks to 'colder' nether biomes"));
         ENTRIES.add(new Pair<>("nether_forest_fallen_logs", "// Whether to add fallen logs to crimson and warped forests"));
-        ENTRIES.add(new Pair<>("gilded_blackstone_patches", "// Whether to add occasional gilded blackstone in biomes with a lot of blackstone"));
+        ENTRIES.add(new Pair<>("gilded_blackstone_patches", "// Whether to add occasional gilded blackstone in blackstone across the nether"));
         ENTRIES.add(new Pair<>("soul_sand_valley_bones", "// Whether to generate bones on the floor of soul sand valley"));
         ENTRIES.add(new Pair<>("basalt_deltas_vents", "// Whether to add basalt vents across the basalt deltas"));
 
@@ -156,8 +156,8 @@ public class ConfigHandler {
         ENTRIES.add(new Pair<>("generate_quartz_cracks", "// Whether to generate cracks of rough and budding quartz"));
 
         ENTRIES.add(new Pair<>("compatibility", "// Configuration options applying to compatibility between other mods\n// Will do nothing if the relevant mod is not installed"));
-        ENTRIES.add(new Pair<>("render_equipment", "// Whether to render Pyrellium equipment when in a Trinkets slot"));
-        ENTRIES.add(new Pair<>("apply_equipment_effects", "// Whether apply the effects of Pyrellium equipment when in a Trinkets slot"));
+        ENTRIES.add(new Pair<>("render_equipment", "// Whether to render Pyrellium equipment when in a Curios slot"));
+        ENTRIES.add(new Pair<>("apply_equipment_effects", "// Whether apply the effects of Pyrellium equipment when in a Curios slot"));
     }
 
     public static List<Pair<String, String>> entries() {

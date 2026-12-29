@@ -24,9 +24,10 @@ public class ModWorldGeneration {
     public static final Supplier<TreeDecoratorType<HangingTreeDecorator>> HANGING_TREE_DECORATOR = TREE_DECORATORS.register("hanging_vines", () -> new TreeDecoratorType<>(HangingTreeDecorator.CODEC));
     public static final Supplier<TreeDecoratorType<AlterSurfaceTreeDecorator>> ALTER_SURFACE = TREE_DECORATORS.register("alter_surface", () -> new TreeDecoratorType<>(AlterSurfaceTreeDecorator.CODEC));
     public static final Supplier<FoliagePlacerType<WeepingFoliagePlacer>> WEEPING_FOLIAGE_PLACER = FOLIAGE_PLACERS.register("weeping_foliage_placer", () -> new FoliagePlacerType<>(WeepingFoliagePlacer.CODEC));
-    public static final Supplier<FoliagePlacerType<WillowFoliagePlacer>> WILLOW_FOLIAGE_PLACER = ModWorldGeneration.FOLIAGE_PLACERS.register("willow_foliage_placer", () -> new FoliagePlacerType<>(WillowFoliagePlacer.CODEC));
+    public static final Supplier<FoliagePlacerType<WillowFoliagePlacer>> WILLOW_FOLIAGE_PLACER = FOLIAGE_PLACERS.register("willow_foliage_placer", () -> new FoliagePlacerType<>(WillowFoliagePlacer.CODEC));
+    public static final Supplier<FoliagePlacerType<HollowFoliagePlacer>> HOLLOW_FOLIAGE_PLACER = FOLIAGE_PLACERS.register("hollow_foliage_placer", () -> new FoliagePlacerType<>(HollowFoliagePlacer.CODEC));
 
-    public static final Supplier<PlacementModifierType<ConfigPlacement>> CONFIG_FILTER = ModWorldGeneration.PLACEMENT_MODIFIER_TYPES.register("config_filter", () -> (PlacementModifierType<ConfigPlacement>) () -> ConfigPlacement.CODEC);
+    public static final Supplier<PlacementModifierType<ConfigPlacement>> CONFIG_FILTER = PLACEMENT_MODIFIER_TYPES.register("config_filter", () -> (PlacementModifierType<ConfigPlacement>) () -> ConfigPlacement.CODEC);
 
 
     public static void register(IEventBus eventBus) {
